@@ -6,7 +6,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { menu, type CategoriaId, type Vianda } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
+import CircularText from "@/components/bits/CircularText";
+import ClickSpark from "@/components/bits/ClickSpark";
 import { useCarrito } from "../carrito/CarritoProvider";
+
+const CHISPAS = ["#c4583a", "#f2c46d", "#6f8a4f"];
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
@@ -20,7 +24,24 @@ export function MenuSemanal() {
   return (
     <section id="menu" className="relative bg-papel pb-28 pt-24 md:pt-32">
       <div className="mx-auto max-w-6xl px-5">
-        <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <header className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          {/* Sello giratorio */}
+          <div className="absolute -top-14 right-0 hidden sm:block md:-top-20 md:right-2">
+            <CircularText
+              text="MENÚ NUEVO CADA SEMANA ✦ "
+              size={132}
+              fontSize={12}
+              fontWeight={700}
+              letterSpacing={2}
+              spinDuration={18}
+              onHover="slowDown"
+              color="var(--color-papel)"
+              className="rounded-full bg-bosque shadow-[3px_3px_0_var(--color-terracota)]"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/isotipo.svg" alt="" className="h-12 w-auto" />
+            </CircularText>
+          </div>
           <div>
             <p className="rotulo text-terracota">{menu.semana}</p>
             <h2 className="titulo mt-3 text-6xl md:text-8xl">
@@ -162,6 +183,7 @@ function FilaVianda({
 
           <div className="mt-6 flex items-center justify-between gap-4">
             <span className="titulo text-2xl">{precio(vianda.precio)}</span>
+            <ClickSpark sparkColor={CHISPAS} sparkCount={10} sparkRadius={34} sparkSize={9} shape="star" disabled={enMaximo} className="!h-auto !w-auto">
             {cantidad === 0 ? (
               <button
                 type="button"
@@ -176,6 +198,7 @@ function FilaVianda({
                 <button
                   type="button"
                   onClick={() => cambiar(vianda.id, -1)}
+                  data-sin-chispa
                   className="grid h-10 w-10 place-items-center rounded-full text-xl hover:bg-papel/10"
                   aria-label={`Quitar una ${vianda.nombre}`}
                 >
@@ -201,6 +224,7 @@ function FilaVianda({
                 </button>
               </div>
             )}
+            </ClickSpark>
           </div>
           {enMaximo && <p className="mt-2 text-right text-xs text-bosque/55">Máximo {vianda.maxPorPedido} por pedido</p>}
         </div>

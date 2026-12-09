@@ -5,6 +5,7 @@ import { Encabezado } from "@/components/Encabezado";
 import { Intro } from "@/components/intro/Intro";
 import { logoSvg } from "@/components/intro/logo-svg";
 import { MenuSemanal } from "@/components/menu/MenuSemanal";
+import { Banda } from "@/components/secciones/Banda";
 import { Opiniones } from "@/components/secciones/Opiniones";
 import { Portada } from "@/components/secciones/Portada";
 import {
@@ -22,6 +23,7 @@ export default function Inicio() {
       <main>
         <Portada />
         <MenuSemanal />
+        <Banda />
         <ComoFunciona />
         <Entregas />
         <Opiniones />
