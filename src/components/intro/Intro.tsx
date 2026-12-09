@@ -42,6 +42,8 @@ export function Intro({ svg }: { svg: string }) {
   async function cerrar(volar: boolean) {
     if (cerrando.current) return;
     cerrando.current = true;
+    // Avisa a la portada para que empiece a construir la casa.
+    window.dispatchEvent(new Event("arrabal:intro-cierra"));
     const ov = overlay.current;
     const lg = logo.current;
     const destino = document.getElementById("marca-header");

@@ -1,15 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useReducedMotion,
   useScroll,
   useTransform,
-  type MotionValue,
 } from "motion/react";
 import { menu } from "@/data/menu";
+import { CasaIlustrada, ORIGEN_VENTANA } from "./CasaIlustrada";
 
 const FOTO = menu.viandas[0].foto;
 
@@ -21,6 +21,7 @@ const FOTO = menu.viandas[0].foto;
 export function Portada() {
   const ref = useRef<HTMLElement>(null);
   const reducido = useReducedMotion();
+  const listo = useIntroTerminada();
   const { scrollYProgress: p } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -32,7 +33,7 @@ export function Portada() {
   const msgY = useTransform(p, [0.2, 0.28], [30, 0]);
   const brillo = useTransform(p, [0.1, 0.28], [0, 1]);
   const comida = useTransform(p, [0.28, 0.46], [0, 1]);
-  const resto = useTransform(p, [0.34, 0.5], [1, 0]);
+  const humo = useTransform(p, [0.4, 0.5], [1, 0]);
   const escala = useTransform(p, [0.46, 0.86], [1, 30], { clamp: true });
   const vista = useTransform(p, [0.8, 0.88], [0, 1]);
   const vistaTextoOp = useTransform(p, [0.86, 0.94], [0, 1]);
@@ -71,10 +72,10 @@ export function Portada() {
         {/* La casa */}
         <div className="absolute inset-0 grid place-items-center pt-40 md:pt-60">
           <motion.div
-            style={{ scale: escala, transformOrigin: "50% 43%" }}
+            style={{ scale: escala, transformOrigin: ORIGEN_VENTANA }}
             className="w-[min(78vw,44vh)]"
           >
-            <Casa brillo={brillo} comida={comida} resto={resto} />
+            <CasaIlustrada listo={listo} foto={FOTO} brillo={brillo} comida={comida} humo={humo} />
           </motion.div>
         </div>
 
@@ -143,75 +144,20 @@ export function Portada() {
   );
 }
 
-/** La casa del logo, dibujada en grande. La ventana muestra la comida. */
-function Casa({
-  brillo,
-  comida,
-  resto,
-}: {
-  brillo: MotionValue<number>;
-  comida: MotionValue<number>;
-  resto: MotionValue<number>;
-}) {
-  const trazo = { fill: "none", stroke: "var(--color-bosque)", strokeLinecap: "round", strokeLinejoin: "round" } as const;
-  const dibujo = (delay: number) => ({
-    initial: { pathLength: 0 },
-    animate: { pathLength: 1 },
-    transition: { duration: 0.9, delay, ease: [0.65, 0, 0.35, 1] as const },
-  });
-  return (
-    <svg viewBox="214 60 372 335" className="h-auto w-full overflow-visible" aria-hidden="true">
-      <defs>
-        <clipPath id="vidrios">
-          <rect x="383" y="187" width="15" height="15" />
-          <rect x="402" y="187" width="15" height="15" />
-          <rect x="383" y="206" width="15" height="15" />
-          <rect x="402" y="206" width="15" height="15" />
-        </clipPath>
-      </defs>
-      <motion.g style={{ opacity: resto }}>
-        <motion.path {...trazo} {...dibujo(0.9)} strokeWidth={2.4} stroke="var(--color-dorado)" d="M322 386 C261 358 224 302 224 244 C224 146 302 69 400 69 C498 69 576 148 576 245 C576 305 539 360 478 386" />
-        <motion.path {...trazo} {...dibujo(0.6)} strokeWidth={3.4} d="M349 366 Q353 361 357 351 L399 250 L443 355 Q447 365 452 366 M369 328 L430 328" />
-        <motion.g
-          initial={{ scale: 0, rotate: -8 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 0.7, delay: 1.2, ease: [0.65, 0, 0.35, 1] }}
-          style={{ transformOrigin: "431px 371px", transformBox: "view-box" }}
-          stroke="var(--color-hoja)"
-        >
-          <path d="M431 371 C451 357 465 335 476 302" fill="none" strokeWidth={3} strokeLinecap="round" />
-          <path d="M458 343 C443 339 435 325 438 312 C450 316 461 329 458 343 Z" fill="var(--color-hoja)" />
-          <path d="M466 326 C481 326 491 318 496 304 C480 304 470 313 466 326 Z" fill="var(--color-hoja)" />
-          <path d="M476 304 C467 290 470 276 480 267 C486 280 484 294 476 304 Z" fill="var(--color-hoja)" />
-        </motion.g>
-      </motion.g>
-
-      <motion.path {...trazo} {...dibujo(0.1)} strokeWidth={3.6} d="M251 237 L399.5 115 L549 237" />
-      <motion.path {...trazo} {...dibujo(0.4)} strokeWidth={3.2} d="M464 167.6 L464.3 126 L497.5 126.4 L497.5 195" />
-      <motion.path {...trazo} {...dibujo(0.45)} strokeWidth={3.4} d="M274 218 L273.5 347 M526 218 L526.5 347" />
-      <motion.path {...trazo} {...dibujo(0.45)} strokeWidth={2.4} d="M262 347 L538 347" stroke="var(--color-bosque)" opacity={0.25} />
-
-      {/* Ventana */}
-      <motion.rect x="376" y="180" width="48" height="48" rx="3" fill="var(--color-ventana)" style={{ opacity: brillo, filter: "blur(10px)" }} />
-      <g fill="var(--color-ventana)">
-        <rect x="383" y="187" width="15" height="15" rx="0.7" />
-        <rect x="402" y="187" width="15" height="15" rx="0.7" />
-        <rect x="383" y="206" width="15" height="15" rx="0.7" />
-        <rect x="402" y="206" width="15" height="15" rx="0.7" />
-      </g>
-      <motion.image
-        href={FOTO}
-        x="383"
-        y="187"
-        width="34"
-        height="34"
-        preserveAspectRatio="xMidYMid slice"
-        clipPath="url(#vidrios)"
-        style={{ opacity: comida }}
-      />
-      <rect x="379" y="183" width="42" height="42" rx="0.8" fill="none" stroke="var(--color-bosque)" strokeWidth="2.2" />
-    </svg>
-  );
+/** true cuando la intro ya no tapa la portada (o nunca se mostró). */
+function useIntroTerminada() {
+  const [listo, setListo] = useState(false);
+  useEffect(() => {
+    const html = document.documentElement;
+    if (html.classList.contains("intro-omitida")) {
+      const t = window.setTimeout(() => setListo(true), 150);
+      return () => window.clearTimeout(t);
+    }
+    const alCerrar = () => setListo(true);
+    window.addEventListener("arrabal:intro-cierra", alCerrar);
+    return () => window.removeEventListener("arrabal:intro-cierra", alCerrar);
+  }, []);
+  return listo;
 }
 
 function PortadaEstatica() {
