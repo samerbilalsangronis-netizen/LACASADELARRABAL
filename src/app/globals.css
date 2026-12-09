@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+/* Paleta oficial (valores exactos del logo) — ver docs/PROMPT_MAESTRO.md §4 */
+@theme {
+  --color-bosque: #0e2a22;
+  --color-profundo: #173e34;
+  --color-dorado: #c29a5b;
+  --color-crema: #f3ecdd;
+  --color-hoja: #7a9a5a;
+  --color-ventana: #f2c46d;
+  --color-carbon: #19201c;
+
+  --font-serif: var(--font-garamond), "EB Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-casa: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-carbon);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ventana);
+  color: var(--color-bosque);
+}
+
+@layer components {
+/* Grano de papel, como en el logo */
+.grano {
+  isolation: isolate;
+}
+.grano::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.versalitas {
+  font-family: var(--font-serif);
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.rotulo {
+  font-size: 0.72rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ventana);
+  outline-offset: 3px;
+}
+
+/* ───────────── Intro: animación oficial del logo ───────────── */
+.intro-omitida #intro {
+  display: none;
+}
+.intro-activa body {
+  overflow: hidden;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-bosque);
+  transition:
+    opacity 0.7s var(--ease-casa),
+    visibility 0.7s;
+}
+.intro--saliendo {
+  opacity: 0;
+  visibility: hidden;
+}
+.intro__logo {
+  width: min(92vw, 720px);
+}
+.intro__logo svg {
+  width: 100%;
+  height: auto;
+  max-height: 88dvh;
+  display: block;
+  overflow: visible;
+}
+.intro__saltar {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-dorado) 55%, transparent);
+  border-radius: 999px;
+  color: var(--color-crema);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.intro__saltar:hover {
+  border-color: var(--color-dorado);
+  background: rgb(243 236 221 / 0.05);
+}
+
+/* Secuencia copiada de docs/referencias/logo-animado.html */
+.intro__logo .draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.playing #fondo { animation: arr-appear 0.4s var(--ease-casa) both; }
+.playing .draw { animation: arr-draw var(--duration, 0.6s) var(--ease-casa) var(--delay, 0s) both; }
+.playing #techo .draw { --delay: 0.2s; --duration: 0.65s; }
+.playing #chimenea .draw { --delay: 0.85s; --duration: 0.25s; }
+.playing #paredes .draw { --delay: 0.9s; --duration: 0.6s; }
+.playing #ventana { animation: arr-appear 0.14s ease 1.5s both; }
+.playing .window-light { animation: arr-ignite 0.42s ease 1.5s both; }
+.playing .window-glow { filter: blur(8px); animation: arr-glow-on 0.42s ease 1.5s both; }
+.playing #letra-a .a-left { --delay: 1.6s; --duration: 0.25s; }
+.playing #letra-a .a-right { --delay: 1.8s; --duration: 0.27s; }
+.playing #letra-a .a-cross { --delay: 2.02s; --duration: 0.13s; }
+.playing #letra-a .a-serif { --delay: 2.08s; --duration: 0.12s; }
+.intro__logo .sprout,
+.intro__logo .sway {
+  transform-box: view-box;
+  transform-origin: 431px 371px;
+}
+.playing .sprout { animation: arr-sprout 0.6s var(--ease-casa) 2.2s both; }
+.playing #arco .draw { --delay: 2s; --duration: 0.6s; }
+.playing .letter { animation: arr-letter-in 0.25s var(--ease-casa) calc(2.6s + var(--i) * 30ms) both; }
+.playing .motto-line { --delay: 3.3s; --duration: 0.4s; }
+.playing .motto-text { animation: arr-appear 0.4s var(--ease-casa) 3.3s both; }
+.playing #loto .draw { --delay: 3.7s; --duration: 0.4s; }
+.playing #loto .lotus-side { --delay: 3.76s; --duration: 0.34s; }
+.playing #loto .lotus-base { --delay: 3.83s; --duration: 0.27s; }
+
+@keyframes arr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes arr-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arr-ignite { 0% { opacity: 0; } 19% { opacity: 1; } 34% { opacity: 0.35; } 51% { opacity: 1; } 65% { opacity: 0.62; } 100% { opacity: 1; } }
+@keyframes arr-glow-on { 0% { opacity: 0; } 19% { opacity: 0.62; } 34% { opacity: 0.12; } 51% { opacity: 0.6; } 65% { opacity: 0.23; } 100% { opacity: 0.35; } }
+@keyframes arr-sprout { 0% { transform: scale(0) rotate(-7deg); } 76% { transform: scale(0.98) rotate(1deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes arr-letter-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* La ventana del isotipo "respira" (header y estados activos) */
+.ventana-viva .window-light {
+  animation: arr-breathe 4s ease-in-out infinite;
+}
+@keyframes arr-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}

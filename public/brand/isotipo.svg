@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="214 60 372 335" aria-hidden="true">
+<g id="arco" fill="none" stroke="#C29A5B" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" pathLength="1" d="M322 386 C261 358 224 302 224 244 C224 146 302 69 400 69 C498 69 576 148 576 245 C576 305 539 360 478 386"/>
+  </g>
+<g id="techo" fill="none" stroke="#C29A5B" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" pathLength="1" d="M251 237 L399.5 115 L549 237"/>
+  </g>
+<g id="chimenea" fill="none" stroke="#C29A5B" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw" pathLength="1" d="M464 167.6 L464.3 126 L497.5 126.4 L497.5 195"/>
+  </g>
+<g id="paredes" fill="none" stroke="#C29A5B" stroke-width="9" stroke-linecap="round">
+    <path class="draw" pathLength="1" d="M274 218 L273.5 347"/>
+    <path class="draw" pathLength="1" d="M526 218 L526.5 347"/>
+  </g>
+<g id="ventana">
+    <!-- El halo solo se activa en el HTML animado; el SVG estático es plano. -->
+    <rect class="window-glow" x="382" y="186" width="36" height="36" rx="1" fill="#F2C46D" opacity="0"/>
+    <g class="window-light" fill="#F2C46D">
+      <rect x="383" y="187" width="15" height="15" rx=".7"/>
+      <rect x="402" y="187" width="15" height="15" rx=".7"/>
+      <rect x="383" y="206" width="15" height="15" rx=".7"/>
+      <rect x="402" y="206" width="15" height="15" rx=".7"/>
+    </g>
+    <rect x="379" y="183" width="42" height="42" rx=".8" fill="none" stroke="#C29A5B" stroke-width="1.6"/>
+  </g>
+<g id="letra-a" fill="none" stroke="#C29A5B" stroke-linecap="round" stroke-linejoin="round">
+    <path class="draw a-left" pathLength="1" stroke-width="5.8" d="M349 366 Q353 361 357 351 L399 250"/>
+    <path class="draw a-right" pathLength="1" stroke-width="9" d="M399 250 L443 355 Q447 365 452 366"/>
+    <path class="draw a-cross" pathLength="1" stroke-width="5.5" d="M369 328 L430 328"/>
+    <path class="draw a-serif" pathLength="1" stroke-width="5.4" d="M339 366 Q352 363 369 366"/>
+    <path class="draw a-serif" pathLength="1" stroke-width="5.4" d="M430 366 Q444 363 462 366"/>
+  </g>
+<g id="hojas">
+    <g class="sprout">
+      <g class="sway" stroke="#7A9A5A" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M431 371 C451 357 465 335 476 302" fill="none" stroke-width="5.6"/>
+        <path d="M458 343 C443 339 435 325 438 312 C450 316 461 329 458 343 Z" fill="#7A9A5A" stroke-width="1.2"/>
+        <path d="M466 326 C481 326 491 318 496 304 C480 304 470 313 466 326 Z" fill="#7A9A5A" stroke-width="1.2"/>
+        <path d="M476 304 C467 290 470 276 480 267 C486 280 484 294 476 304 Z" fill="#7A9A5A" stroke-width="1.2"/>
+        <path d="M458 342 Q448 327 438 312 M467 325 Q483 312 496 304 M476 304 Q480 286 480 267" fill="none" stroke="#0E2A22" stroke-width="1" opacity=".65"/>
+      </g>
+    </g>
+  </g>
+</svg>
