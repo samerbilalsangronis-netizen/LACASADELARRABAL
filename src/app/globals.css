@@ -176,6 +176,8 @@ body {
 .playing #loto .lotus-side { --delay: 2.33s; --duration: 0.24s; }
 .playing #loto .lotus-base { --delay: 2.37s; --duration: 0.2s; }
 
+/* Cinta de opiniones: se mueve media tira (la tira está duplicada). */
+@keyframes cinta { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes arr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes arr-appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes arr-ignite { 0% { opacity: 0; } 19% { opacity: 1; } 34% { opacity: 0.35; } 51% { opacity: 1; } 65% { opacity: 0.62; } 100% { opacity: 1; } }
