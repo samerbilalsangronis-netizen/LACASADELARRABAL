@@ -500,9 +500,11 @@ create policy "pagos: staff de caja y admin" on public.payments for all
   using (public.tiene_rol('admin') or public.tiene_rol('caja'))
   with check (public.tiene_rol('admin') or public.tiene_rol('caja'));
 
--- Datos públicos del negocio (sin CBU ni datos internos)
+-- Datos públicos del negocio. El alias de transferencia se muestra al cliente
+-- después de pedir; CBU y demás datos internos quedan fuera.
 create view public.negocio_publico with (security_invoker = false) as
-  select nombre, whatsapp, instagram, pedido_minimo, medios_pago_activos
+  select nombre, whatsapp, instagram, pedido_minimo, medios_pago_activos,
+         transferencia_alias, transferencia_titular, transferencia_banco
   from public.business_settings where id = 1;
 
 -- Franjas con cupo restante (para el selector de horario)
