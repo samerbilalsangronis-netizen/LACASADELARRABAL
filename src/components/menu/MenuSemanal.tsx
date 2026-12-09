@@ -2,89 +2,120 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { menu, type CategoriaId, type Vianda } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
 import { useCarrito } from "../carrito/CarritoProvider";
-import { LineaDorada } from "../LineaDorada";
+
+const EASE = [0.65, 0, 0.35, 1] as const;
 
 export function MenuSemanal() {
   const [categoria, setCategoria] = useState<CategoriaId>("equilibrado");
+  const [activa, setActiva] = useState(0);
   const actual = menu.categorias.find((c) => c.id === categoria)!;
   const viandas = menu.viandas.filter((v) => v.categoria === categoria);
+  const destacada = viandas[activa] ?? viandas[0];
 
   return (
-    <section id="menu" className="bg-crema py-24 md:py-32">
+    <section id="menu" className="relative bg-papel pb-28 pt-24 md:pt-32">
       <div className="mx-auto max-w-6xl px-5">
-        <header className="mx-auto max-w-2xl text-center">
-          <p className="rotulo text-dorado">{menu.semana}</p>
-          <h2 className="versalitas mt-4 text-5xl text-bosque md:text-6xl">
-            El menú de la semana
-          </h2>
-          <LineaDorada centro className="mx-auto mt-6 max-w-40" />
-          <p className="mt-6 text-lg text-carbon/75">
-            Elegí tus viandas. Podés pedir hasta 2 de cada plato y combinar
-            modalidades. El pedido mínimo es de {menu.pedidoMinimo} viandas.
+        <header className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="rotulo text-terracota">{menu.semana}</p>
+            <h2 className="titulo mt-3 text-6xl md:text-8xl">
+              El menú <span className="titulo-ital text-terracota">de la semana</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-lg leading-relaxed text-bosque/70">
+            Elegí hasta 2 de cada plato y combiná modalidades. El pedido mínimo es de{" "}
+            <strong className="text-bosque">{menu.pedidoMinimo} viandas</strong>.
           </p>
         </header>
 
-        {/* Selector de modalidad */}
-        <div
-          role="tablist"
-          aria-label="Modalidad de alimentación"
-          className="mt-12 flex justify-center gap-1 border-b border-bosque/15"
-        >
+        {/* Modalidades */}
+        <div role="tablist" aria-label="Modalidad de alimentación" className="mt-12 flex flex-wrap gap-2">
           {menu.categorias.map((c) => (
             <button
               key={c.id}
               role="tab"
               aria-selected={c.id === categoria}
-              onClick={() => setCategoria(c.id)}
-              className={`relative px-5 pb-4 pt-2 font-serif text-xl transition-colors md:px-8 md:text-2xl ${
-                c.id === categoria ? "text-bosque" : "text-carbon/45 hover:text-carbon/70"
+              onClick={() => {
+                setCategoria(c.id);
+                setActiva(0);
+              }}
+              className={`relative rounded-full px-6 py-3 text-base font-semibold transition-colors ${
+                c.id === categoria ? "text-papel" : "text-bosque hover:bg-crema"
               }`}
             >
-              {c.nombre}
               {c.id === categoria && (
-                <motion.span
-                  layoutId="pestana"
-                  className="absolute inset-x-3 -bottom-px h-0.5 bg-dorado"
-                />
+                <motion.span layoutId="pestana" className="absolute inset-0 rounded-full bg-bosque" transition={{ duration: 0.45, ease: EASE }} />
               )}
+              <span className="relative">{c.nombre}</span>
+              {!c.disponible && <span className="relative ml-2 text-xs opacity-60">pronto</span>}
             </button>
           ))}
         </div>
-        <p className="mt-5 text-center text-sm text-carbon/60">{actual.descripcion}</p>
 
         {actual.disponible ? (
-          <>
-            <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs uppercase tracking-[0.18em] text-hoja">
-              {menu.porcion.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <div className="mt-16 grid gap-x-10 gap-y-20 md:grid-cols-2">
-              {viandas.map((v, i) => (
-                <TarjetaVianda key={v.id} vianda={v} indice={i} />
-              ))}
+          <div className="mt-14 grid gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-16">
+            {/* Casita fija con el plato activo (solo escritorio) */}
+            <div className="hidden md:block">
+              <div className="sticky top-28">
+                <div className="mantel relative rounded-[2rem] bg-crema p-8">
+                  <div className="casita relative aspect-[4/5] overflow-hidden bg-bosque">
+                    <AnimatePresence initial={false}>
+                      <motion.div
+                        key={destacada.id}
+                        initial={{ opacity: 0, scale: 1.08 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.6, ease: EASE }}
+                        className="absolute inset-0"
+                      >
+                        <Image src={destacada.foto} alt={destacada.nombre} fill sizes="40vw" className="object-cover" />
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={destacada.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.3 }}
+                      className="absolute -right-4 top-10"
+                    >
+                      <span className="sticker text-sm">N.º {destacada.numero}</span>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+                <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-hoja">
+                  {menu.porcion.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </>
+
+            <ol className="divide-y-2 divide-dashed divide-bosque/15 border-y-2 border-dashed border-bosque/15">
+              {viandas.map((v, i) => (
+                <FilaVianda key={v.id} vianda={v} activa={i === activa} onVisible={() => setActiva(i)} />
+              ))}
+            </ol>
+          </div>
         ) : (
-          <div className="mx-auto mt-16 max-w-md text-center">
-            <p className="font-serif text-2xl text-bosque">
-              Estamos preparando el menú {actual.nombre} de esta semana.
-            </p>
-            <p className="mt-4 text-carbon/70">
-              Mientras tanto, consultanos por Instagram y te contamos qué hay.
+          <div className="mantel mt-14 rounded-[2rem] bg-crema px-6 py-20 text-center">
+            <p className="titulo mx-auto max-w-xl text-4xl">
+              El menú {actual.nombre} de esta semana <span className="titulo-ital text-terracota">se está cocinando.</span>
             </p>
             <a
               href={negocio.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block rounded-full border border-bosque px-6 py-3 text-sm text-bosque transition-colors hover:bg-bosque hover:text-crema"
+              className="mt-8 inline-block rounded-full bg-bosque px-7 py-4 font-semibold text-papel transition-colors hover:bg-terracota"
             >
-              Escribinos en {negocio.instagramUsuario}
+              Preguntanos en {negocio.instagramUsuario}
             </a>
           </div>
         )}
@@ -93,78 +124,87 @@ export function MenuSemanal() {
   );
 }
 
-function TarjetaVianda({ vianda, indice }: { vianda: Vianda; indice: number }) {
+function FilaVianda({
+  vianda,
+  activa,
+  onVisible,
+}: {
+  vianda: Vianda;
+  activa: boolean;
+  onVisible: () => void;
+}) {
   const { cantidades, cambiar } = useCarrito();
-  const reducido = useReducedMotion();
   const cantidad = cantidades[vianda.id] ?? 0;
   const enMaximo = cantidad >= vianda.maxPorPedido;
 
   return (
-    <motion.article
-      initial={reducido ? false : { opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.8, delay: (indice % 2) * 0.12, ease: [0.65, 0, 0.35, 1] }}
-      className={indice % 2 === 1 ? "md:mt-24" : ""}
+    <motion.li
+      onViewportEnter={onVisible}
+      viewport={{ amount: 0.6, margin: "-30% 0px -30% 0px" }}
+      className="py-8 md:py-10"
     >
-      <div className="group relative aspect-[4/5] overflow-hidden bg-profundo">
-        <Image
-          src={vianda.foto}
-          alt={vianda.nombre}
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-[1.4s] ease-[cubic-bezier(.65,0,.35,1)] group-hover:scale-[1.03]"
-        />
-        {cantidad > 0 && (
-          <span className="absolute right-4 top-4 rounded-full bg-ventana px-3 py-1 text-xs font-semibold text-bosque">
-            {cantidad} en tu pedido
-          </span>
-        )}
+      {/* Foto en móvil */}
+      <div className="casita relative mb-6 aspect-[5/4] overflow-hidden bg-bosque md:hidden">
+        <Image src={vianda.foto} alt={vianda.nombre} fill sizes="100vw" className="object-cover" />
       </div>
 
-      <div className="mt-6 flex gap-5">
-        <span className="font-serif text-3xl leading-none text-dorado">
+      <div className="flex gap-5">
+        <span
+          className={`titulo w-14 shrink-0 text-5xl transition-colors duration-500 ${
+            activa ? "text-terracota" : "text-bosque/20"
+          }`}
+        >
           {String(vianda.numero).padStart(2, "0")}
         </span>
         <div className="flex-1">
-          <h3 className="font-serif text-2xl leading-tight text-bosque md:text-[1.7rem]">
-            {vianda.nombre}
-          </h3>
-          <p className="mt-2 leading-relaxed text-carbon/70">{vianda.descripcion}</p>
+          <h3 className="titulo text-[1.9rem] leading-[1.05] md:text-[2.4rem]">{vianda.nombre}</h3>
+          <p className="mt-3 leading-relaxed text-bosque/70">{vianda.descripcion}</p>
 
-          <div className="mt-5 flex items-center justify-between border-t border-bosque/15 pt-4">
-            <span className="text-lg text-bosque">{precio(vianda.precio)}</span>
-            <div className="flex items-center" aria-label={`Cantidad de ${vianda.nombre}`}>
-              <button
-                type="button"
-                onClick={() => cambiar(vianda.id, -1)}
-                disabled={cantidad === 0}
-                className="grid h-10 w-10 place-items-center rounded-full border border-bosque/30 text-xl text-bosque transition-colors hover:border-bosque disabled:opacity-30"
-                aria-label={`Quitar una ${vianda.nombre}`}
-              >
-                −
-              </button>
-              <span className="w-10 text-center text-lg tabular-nums" aria-live="polite">
-                {cantidad}
-              </span>
+          <div className="mt-6 flex items-center justify-between gap-4">
+            <span className="titulo text-2xl">{precio(vianda.precio)}</span>
+            {cantidad === 0 ? (
               <button
                 type="button"
                 onClick={() => cambiar(vianda.id, 1)}
-                disabled={enMaximo}
-                className="grid h-10 w-10 place-items-center rounded-full bg-bosque text-xl text-crema transition-colors hover:bg-profundo disabled:opacity-30"
+                className="rounded-full bg-terracota px-6 py-3 font-semibold text-papel shadow-[3px_3px_0_var(--color-bosque)] transition-transform hover:-translate-y-0.5 active:translate-y-0 active:shadow-none"
                 aria-label={`Agregar una ${vianda.nombre}`}
               >
-                +
+                Agregar
               </button>
-            </div>
+            ) : (
+              <div className="flex items-center gap-1 rounded-full bg-bosque p-1 text-papel" aria-label={`Cantidad de ${vianda.nombre}`}>
+                <button
+                  type="button"
+                  onClick={() => cambiar(vianda.id, -1)}
+                  className="grid h-10 w-10 place-items-center rounded-full text-xl hover:bg-papel/10"
+                  aria-label={`Quitar una ${vianda.nombre}`}
+                >
+                  −
+                </button>
+                <motion.span
+                  key={cantidad}
+                  initial={{ scale: 1.5 }}
+                  animate={{ scale: 1 }}
+                  className="w-8 text-center text-lg font-bold tabular-nums"
+                  aria-live="polite"
+                >
+                  {cantidad}
+                </motion.span>
+                <button
+                  type="button"
+                  onClick={() => cambiar(vianda.id, 1)}
+                  disabled={enMaximo}
+                  className="grid h-10 w-10 place-items-center rounded-full bg-ventana text-xl text-bosque disabled:opacity-30"
+                  aria-label={`Agregar una ${vianda.nombre}`}
+                >
+                  +
+                </button>
+              </div>
+            )}
           </div>
-          {enMaximo && (
-            <p className="mt-2 text-right text-xs text-carbon/55">
-              Máximo {vianda.maxPorPedido} por pedido
-            </p>
-          )}
+          {enMaximo && <p className="mt-2 text-right text-xs text-bosque/55">Máximo {vianda.maxPorPedido} por pedido</p>}
         </div>
       </div>
-    </motion.article>
+    </motion.li>
   );
 }

@@ -1,115 +1,147 @@
+"use client";
+
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { menu } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
-import { LineaDorada } from "../LineaDorada";
-import { Revelar } from "../Revelar";
+
+const EASE = [0.65, 0, 0.35, 1] as const;
 
 const pasos = [
   { t: "Elegí", d: "Mirá el menú de la semana y elegí tus platos. Podés combinar modalidades." },
-  { t: "Armá", d: `Sumá al menos ${menu.pedidoMinimo} viandas, hasta 2 de cada plato. Si las querés sin sal, avisanos.` },
-  { t: "Coordiná", d: "Elegí retiro o envío a domicilio, el día y el horario que te quedan mejor." },
-  { t: "Disfrutá", d: "Recibí tus viandas listas. Guardalas en la heladera o en el freezer." },
+  { t: "Armá", d: `Sumá al menos ${menu.pedidoMinimo} viandas, hasta 2 de cada plato. ¿Sin sal? Avisanos.` },
+  { t: "Coordiná", d: "Retiro o envío a domicilio, el día y el horario que te queden mejor." },
+  { t: "Disfrutá", d: "Recibí tus viandas listas. Heladera o freezer, como prefieras." },
 ];
 
+/** Los pasos se encienden a medida que una línea los recorre con el scroll. */
 export function ComoFunciona() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reducido = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 55%"] });
+  const linea = useTransform(scrollYProgress, [0, 1], [reducido ? 1 : 0, 1]);
+  const ancho = useTransform(linea, (v) => `${v * 100}%`);
+
   return (
-    <section id="como-funciona" className="grano relative bg-profundo py-24 text-crema md:py-32">
+    <section id="como-funciona" className="mantel mantel-crema bg-terracota py-24 text-papel md:py-32">
       <div className="mx-auto max-w-6xl px-5">
-        <Revelar>
-          <p className="rotulo text-dorado">Cómo funciona</p>
-          <h2 className="versalitas mt-4 max-w-xl text-5xl md:text-6xl">
-            Tu semana resuelta en cuatro pasos
-          </h2>
-        </Revelar>
-        <ol className="mt-16 grid gap-12 md:grid-cols-4 md:gap-8">
-          {pasos.map((p, i) => (
-            <Revelar key={p.t} retraso={i * 0.1}>
-              <li>
-                <span className="font-serif text-6xl text-dorado/70">{i + 1}</span>
-                <LineaDorada className="mt-4" />
-                <h3 className="mt-5 font-serif text-3xl">{p.t}</h3>
-                <p className="mt-3 leading-relaxed text-crema/70">{p.d}</p>
-              </li>
-            </Revelar>
-          ))}
-        </ol>
+        <p className="rotulo text-ventana">Cómo funciona</p>
+        <h2 className="titulo mt-3 max-w-3xl text-6xl md:text-8xl">
+          Tu semana, <span className="titulo-ital text-ventana">resuelta.</span>
+        </h2>
+
+        <div ref={ref} className="relative mt-16">
+          {/* Línea que recorre los pasos: vertical en móvil, horizontal en escritorio */}
+          <div className="absolute bottom-4 left-[27px] top-4 w-0.5 bg-papel/25 md:bottom-auto md:left-7 md:right-7 md:top-[27px] md:h-0.5 md:w-auto" aria-hidden="true">
+            <motion.div className="h-full w-full origin-top bg-ventana md:hidden" style={{ scaleY: linea }} />
+            <motion.div className="hidden h-full bg-ventana md:block" style={{ width: ancho }} />
+          </div>
+
+          <ol className="relative grid gap-12 md:grid-cols-4 md:gap-8">
+            {pasos.map((paso, i) => (
+              <Paso key={paso.t} i={i} {...paso} progreso={linea} />
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
 }
 
+function Paso({ i, t, d, progreso }: { i: number; t: string; d: string; progreso: MotionValue<number> }) {
+  const umbral = Math.max(0.02, i / 3.2);
+  const fondo = useTransform(progreso, [umbral - 0.02, umbral], ["#c4583a", "#f2c46d"]);
+  const color = useTransform(progreso, [umbral - 0.02, umbral], ["#f7f0e3", "#0e2a22"]);
+  const escala = useTransform(progreso, [umbral - 0.02, umbral, umbral + 0.05], [1, 1.2, 1]);
+  return (
+    <li className="flex gap-6 md:block">
+      <motion.span
+        style={{ backgroundColor: fondo, color, scale: escala }}
+        className="titulo grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-ventana text-2xl"
+      >
+        {i + 1}
+      </motion.span>
+      <div>
+        <h3 className="titulo mt-1 text-4xl md:mt-6">{t}</h3>
+        <p className="mt-3 max-w-xs text-[1.05rem] font-medium leading-relaxed text-papel">{d}</p>
+      </div>
+    </li>
+  );
+}
+
 export function Entregas() {
   const bloques = [
-    {
-      t: "Entregas",
-      d: `${menu.diasEntrega.join(", ").replace(/, ([^,]*)$/, " y $1")}. De ${menu.franjas.join(" o de ")}.`,
-    },
-    { t: "Retiro o envío", d: "Retirás por el local coordinando día y horario, o te lo llevamos a tu casa." },
-    { t: "Traé tu tupper", d: "Podés usar tu propio envase reutilizable o pedir envases descartables." },
-    { t: "Aptas freezer", d: "Todas las viandas se pueden congelar. Organizá tu semana sin apuro." },
+    { t: "Martes, miércoles y jueves", d: `De ${menu.franjas.join(" o de ")}.`, icono: "🗓" },
+    { t: "Retiro o envío", d: "Retirás por el local coordinando día y horario, o te lo llevamos a tu casa.", icono: "🏠" },
+    { t: "Traé tu tupper", d: "Usá tu envase reutilizable o pedí envases descartables.", icono: "♻" },
+    { t: "Aptas freezer", d: "Todas las viandas se pueden congelar. Organizá tu semana sin apuro.", icono: "❄" },
   ];
   return (
-    <section id="entregas" className="bg-crema py-24 md:py-32">
-      <div className="mx-auto grid max-w-6xl gap-16 px-5 md:grid-cols-[1fr_1.4fr]">
-        <Revelar>
-          <p className="rotulo text-dorado">Entregas y envases</p>
-          <h2 className="versalitas mt-4 text-5xl text-bosque md:text-6xl">Comida de casa, a tu casa</h2>
-          <p className="mt-6 text-lg leading-relaxed text-carbon/70">
-            Cada vianda: {menu.porcion.join(", ").replace(/, ([^,]*)$/, " y $1")}.
-            Todo a {precio(menu.viandas[0].precio)} por vianda.
+    <section id="entregas" className="bg-salvia py-24 md:py-32">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="grid gap-10 md:grid-cols-2 md:items-end">
+          <h2 className="titulo text-6xl md:text-8xl">
+            De nuestra casa <span className="titulo-ital text-terracota-osc">a la tuya.</span>
+          </h2>
+          <p className="text-lg leading-relaxed text-bosque/80">
+            Cada vianda trae {menu.porcion.join(", ").replace(/, ([^,]*)$/, " y $1")}. Todas a{" "}
+            <strong>{precio(menu.viandas[0].precio)}</strong>.
           </p>
-        </Revelar>
-        <dl className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+        </div>
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {bloques.map((b, i) => (
-            <Revelar key={b.t} retraso={i * 0.08}>
-              <dt className="font-serif text-2xl text-bosque">{b.t}</dt>
-              <LineaDorada className="mt-3 max-w-16" />
-              <dd className="mt-3 leading-relaxed text-carbon/70">{b.d}</dd>
-            </Revelar>
+            <motion.div
+              key={b.t}
+              initial={{ opacity: 0, y: 30, rotate: i % 2 ? 3 : -3 }}
+              whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? 1 : -1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
+              className="rounded-3xl bg-papel p-7 shadow-[4px_4px_0_var(--color-bosque)]"
+            >
+              <span className="text-3xl" aria-hidden="true">{b.icono}</span>
+              <h3 className="titulo mt-4 text-2xl">{b.t}</h3>
+              <p className="mt-2 leading-relaxed text-bosque/70">{b.d}</p>
+            </motion.div>
           ))}
-        </dl>
+        </div>
       </div>
     </section>
   );
 }
 
 const faqs = [
-  {
-    p: "¿Cuál es el pedido mínimo?",
-    r: `${menu.pedidoMinimo} viandas en total. Podés combinarlas entre los menús Equilibrado, Keto y Vegano.`,
-  },
-  { p: "¿Puedo pedir mis viandas sin sal?", r: "Sí. Indicalo al confirmar tu pedido y las preparamos sin sal." },
-  { p: "¿Las viandas se pueden congelar?", r: "Sí, todas las viandas son aptas freezer." },
-  {
-    p: "¿Tengo un plan nutricional, me sirve?",
-    r: "Contanos en los comentarios del pedido o escribinos por Instagram y vemos juntos cómo adaptarlo.",
-  },
-  {
-    p: "¿Cómo pago?",
-    r: `${negocio.mediosDePago.slice(0, -1).join(", ")} o ${negocio.mediosDePago.at(-1)?.toLowerCase()}.`,
-  },
-  {
-    p: "¿Tengo alergias o intolerancias, qué hago?",
-    r: "Avisanos siempre en los comentarios del pedido, antes de confirmarlo, y te confirmamos si podemos prepararlo de forma segura.",
-  },
+  { p: "¿Cuál es el pedido mínimo?", r: `${menu.pedidoMinimo} viandas en total. Podés combinarlas entre los menús Equilibrado, Keto y Vegano.` },
+  { p: "¿Puedo pedirlas sin sal?", r: "Sí. Indicalo al confirmar tu pedido y las preparamos sin sal." },
+  { p: "¿Se pueden congelar?", r: "Sí, todas las viandas son aptas freezer." },
+  { p: "Tengo un plan nutricional, ¿me sirve?", r: "Contanos en los comentarios del pedido o escribinos por Instagram y vemos juntos cómo adaptarlo." },
+  { p: "¿Cómo pago?", r: `${negocio.mediosDePago.slice(0, -1).join(", ")} o ${negocio.mediosDePago.at(-1)?.toLowerCase()}.` },
+  { p: "Tengo alergias o intolerancias, ¿qué hago?", r: "Avisanos siempre en los comentarios, antes de confirmar, y te decimos si podemos prepararlo de forma segura." },
 ];
 
 export function Preguntas() {
   return (
-    <section id="preguntas" className="border-t border-bosque/10 bg-crema py-24 md:py-32">
-      <div className="mx-auto max-w-3xl px-5">
-        <Revelar>
-          <p className="rotulo text-center text-dorado">Preguntas frecuentes</p>
-          <h2 className="versalitas mt-4 text-center text-5xl text-bosque">Lo que más nos preguntan</h2>
-        </Revelar>
-        <div className="mt-14 divide-y divide-bosque/15 border-y border-bosque/15">
+    <section id="preguntas" className="bg-papel py-24 md:py-32">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.8fr_1.2fr]">
+        <h2 className="titulo text-6xl md:text-7xl">
+          Lo que más <span className="titulo-ital text-terracota">nos preguntan</span>
+        </h2>
+        <div className="divide-y-2 divide-dashed divide-bosque/15 border-y-2 border-dashed border-bosque/15">
           {faqs.map((f) => (
             <details key={f.p} className="group py-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-xl text-bosque md:text-2xl">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold md:text-2xl">
                 {f.p}
-                <span className="text-2xl text-dorado transition-transform duration-300 group-open:rotate-45">+</span>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-crema text-xl transition-transform duration-300 group-open:rotate-45 group-open:bg-ventana">
+                  +
+                </span>
               </summary>
-              <p className="mt-4 max-w-2xl leading-relaxed text-carbon/70">{f.r}</p>
+              <p className="mt-4 max-w-xl leading-relaxed text-bosque/70">{f.r}</p>
             </details>
           ))}
         </div>
@@ -120,33 +152,21 @@ export function Preguntas() {
 
 export function Pie() {
   return (
-    <footer className="grano relative bg-bosque pb-36 pt-20 text-crema">
+    <footer className="bg-bosque pb-36 pt-20 text-papel">
       <div className="mx-auto flex max-w-6xl flex-col items-center px-5 text-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/logo.svg" alt="La Casa del Arrabal — El bienestar empieza en casa" className="w-full max-w-sm" />
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={negocio.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-dorado/50 px-6 py-3 text-sm transition-colors hover:border-dorado"
-          >
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a href={negocio.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-papel px-6 py-3 text-sm font-semibold text-bosque transition-colors hover:bg-ventana">
             Instagram {negocio.instagramUsuario}
           </a>
           {negocio.whatsapp && (
-            <a
-              href={`https://wa.me/${negocio.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-dorado/50 px-6 py-3 text-sm transition-colors hover:border-dorado"
-            >
+            <a href={`https://wa.me/${negocio.whatsapp}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-papel px-6 py-3 text-sm font-semibold text-bosque transition-colors hover:bg-ventana">
               WhatsApp
             </a>
           )}
         </div>
-        <p className="mt-12 text-xs text-crema/50">
-          © 2026 {negocio.nombre}. Las fotos de los platos son ilustrativas.
-        </p>
+        <p className="mt-12 text-xs text-papel/50">© 2026 {negocio.nombre}. Las fotos de los platos son ilustrativas.</p>
       </div>
     </footer>
   );

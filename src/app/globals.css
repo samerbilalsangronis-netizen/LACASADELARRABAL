@@ -1,17 +1,24 @@
 @import "tailwindcss";
 
-/* Paleta oficial (valores exactos del logo) — ver docs/PROMPT_MAESTRO.md §4 */
+/*
+ * Paleta v2: cálida y luminosa. El verde y el dorado del logo se mantienen
+ * para texto y detalles; la terracota y la salvia dan el carácter casero.
+ * Ver docs/PROMPT_MAESTRO.md §4.
+ */
 @theme {
+  --color-papel: #f7f0e3;
+  --color-crema: #efe4cf;
   --color-bosque: #0e2a22;
-  --color-profundo: #173e34;
-  --color-dorado: #c29a5b;
-  --color-crema: #f3ecdd;
-  --color-hoja: #7a9a5a;
+  --color-terracota: #c4583a;
+  --color-terracota-osc: #a5452b;
+  --color-salvia: #b5c19a;
+  --color-hoja: #6f8a4f;
   --color-ventana: #f2c46d;
-  --color-carbon: #19201c;
+  --color-dorado: #c29a5b;
+  --color-carbon: #1f2420;
 
-  --font-serif: var(--font-garamond), "EB Garamond", Georgia, serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
 
   --ease-casa: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -22,8 +29,8 @@ html {
 }
 
 body {
-  background: var(--color-crema);
-  color: var(--color-carbon);
+  background: var(--color-papel);
+  color: var(--color-bosque);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -33,47 +40,75 @@ body {
   color: var(--color-bosque);
 }
 
-@layer components {
-/* Grano de papel, como en el logo */
-.grano {
-  isolation: isolate;
-}
-.grano::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.versalitas {
-  font-family: var(--font-serif);
-  font-variant: small-caps;
-  letter-spacing: 0.04em;
-}
-
-.rotulo {
-  font-size: 0.72rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
-
-}
-
 :focus-visible {
-  outline: 2px solid var(--color-ventana);
+  outline: 2px solid var(--color-terracota);
   outline-offset: 3px;
 }
 
-/* ───────────── Intro: animación oficial del logo ───────────── */
+@layer components {
+  /* Títulos: Fraunces suave, cálida, con carácter */
+  .titulo {
+    font-family: var(--font-display);
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  .titulo-ital {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-variation-settings: "SOFT" 100, "WONK" 1;
+    font-weight: 400;
+  }
+
+  .rotulo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  /* Mantel cuadrillé: lo casero por excelencia */
+  .mantel {
+    --mantel: rgb(196 88 58 / 0.13);
+    --mantel-tam: 34px;
+    background-image:
+      linear-gradient(90deg, var(--mantel) 50%, transparent 50%),
+      linear-gradient(var(--mantel) 50%, transparent 50%);
+    background-size: var(--mantel-tam) var(--mantel-tam);
+  }
+  .mantel-salvia { --mantel: rgb(111 138 79 / 0.14); }
+  .mantel-crema { --mantel: rgb(247 240 227 / 0.07); }
+
+  /* Recorte con forma de casita, eco del logo */
+  .casita {
+    clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%);
+  }
+
+  /* Etiqueta tipo sticker */
+  .sticker {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: var(--color-ventana);
+    color: var(--color-bosque);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    transform: rotate(-4deg);
+    box-shadow: 2px 2px 0 var(--color-bosque);
+  }
+}
+
+/* ───────────── Intro: animación oficial del logo (versión acelerada ≈2,6 s) ───────────── */
 .intro-omitida #intro {
   display: none;
 }
 .intro-activa body {
   overflow: hidden;
+}
+.intro-activa #marca-header {
+  opacity: 0;
 }
 
 .intro {
@@ -83,16 +118,10 @@ body {
   display: grid;
   place-items: center;
   background: var(--color-bosque);
-  transition:
-    opacity 0.7s var(--ease-casa),
-    visibility 0.7s;
-}
-.intro--saliendo {
-  opacity: 0;
-  visibility: hidden;
 }
 .intro__logo {
-  width: min(92vw, 720px);
+  width: min(92vw, 640px);
+  transform-origin: 0 0;
 }
 .intro__logo svg {
   width: 100%;
@@ -106,50 +135,46 @@ body {
   right: 1.25rem;
   bottom: 1.25rem;
   padding: 0.5rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--color-dorado) 55%, transparent);
+  border: 1px solid rgb(194 154 91 / 0.55);
   border-radius: 999px;
-  color: var(--color-crema);
+  color: var(--color-papel);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
 }
 .intro__saltar:hover {
   border-color: var(--color-dorado);
-  background: rgb(243 236 221 / 0.05);
 }
 
-/* Secuencia copiada de docs/referencias/logo-animado.html */
 .intro__logo .draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-.playing #fondo { animation: arr-appear 0.4s var(--ease-casa) both; }
-.playing .draw { animation: arr-draw var(--duration, 0.6s) var(--ease-casa) var(--delay, 0s) both; }
-.playing #techo .draw { --delay: 0.2s; --duration: 0.65s; }
-.playing #chimenea .draw { --delay: 0.85s; --duration: 0.25s; }
-.playing #paredes .draw { --delay: 0.9s; --duration: 0.6s; }
-.playing #ventana { animation: arr-appear 0.14s ease 1.5s both; }
-.playing .window-light { animation: arr-ignite 0.42s ease 1.5s both; }
-.playing .window-glow { filter: blur(8px); animation: arr-glow-on 0.42s ease 1.5s both; }
-.playing #letra-a .a-left { --delay: 1.6s; --duration: 0.25s; }
-.playing #letra-a .a-right { --delay: 1.8s; --duration: 0.27s; }
-.playing #letra-a .a-cross { --delay: 2.02s; --duration: 0.13s; }
-.playing #letra-a .a-serif { --delay: 2.08s; --duration: 0.12s; }
-.intro__logo .sprout,
-.intro__logo .sway {
+.playing #fondo { opacity: 0; }
+.playing .draw { animation: arr-draw var(--duration, 0.4s) var(--ease-casa) var(--delay, 0s) both; }
+.playing #techo .draw { --delay: 0.12s; --duration: 0.4s; }
+.playing #chimenea .draw { --delay: 0.53s; --duration: 0.16s; }
+.playing #paredes .draw { --delay: 0.56s; --duration: 0.37s; }
+.playing #ventana { animation: arr-appear 0.1s ease 0.93s both; }
+.playing .window-light { animation: arr-ignite 0.3s ease 0.93s both; }
+.playing .window-glow { filter: blur(8px); animation: arr-glow-on 0.3s ease 0.93s both; }
+.playing #letra-a .a-left { --delay: 0.99s; --duration: 0.16s; }
+.playing #letra-a .a-right { --delay: 1.12s; --duration: 0.17s; }
+.playing #letra-a .a-cross { --delay: 1.25s; --duration: 0.09s; }
+.playing #letra-a .a-serif { --delay: 1.29s; --duration: 0.08s; }
+.intro__logo .sprout {
   transform-box: view-box;
   transform-origin: 431px 371px;
 }
-.playing .sprout { animation: arr-sprout 0.6s var(--ease-casa) 2.2s both; }
-.playing #arco .draw { --delay: 2s; --duration: 0.6s; }
-.playing .letter { animation: arr-letter-in 0.25s var(--ease-casa) calc(2.6s + var(--i) * 30ms) both; }
-.playing .motto-line { --delay: 3.3s; --duration: 0.4s; }
-.playing .motto-text { animation: arr-appear 0.4s var(--ease-casa) 3.3s both; }
-.playing #loto .draw { --delay: 3.7s; --duration: 0.4s; }
-.playing #loto .lotus-side { --delay: 3.76s; --duration: 0.34s; }
-.playing #loto .lotus-base { --delay: 3.83s; --duration: 0.27s; }
+.playing .sprout { animation: arr-sprout 0.4s var(--ease-casa) 1.36s both; }
+.playing #arco .draw { --delay: 1.24s; --duration: 0.37s; }
+.playing .letter { animation: arr-letter-in 0.2s var(--ease-casa) calc(1.61s + var(--i) * 20ms) both; }
+.playing .motto-line { --delay: 2.05s; --duration: 0.25s; }
+.playing .motto-text { animation: arr-appear 0.3s var(--ease-casa) 2.05s both; }
+.playing #loto .draw { --delay: 2.29s; --duration: 0.28s; }
+.playing #loto .lotus-side { --delay: 2.33s; --duration: 0.24s; }
+.playing #loto .lotus-base { --delay: 2.37s; --duration: 0.2s; }
 
 @keyframes arr-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes arr-appear { from { opacity: 0; } to { opacity: 1; } }
@@ -157,12 +182,6 @@ body {
 @keyframes arr-glow-on { 0% { opacity: 0; } 19% { opacity: 0.62; } 34% { opacity: 0.12; } 51% { opacity: 0.6; } 65% { opacity: 0.23; } 100% { opacity: 0.35; } }
 @keyframes arr-sprout { 0% { transform: scale(0) rotate(-7deg); } 76% { transform: scale(0.98) rotate(1deg); } 100% { transform: scale(1) rotate(0); } }
 @keyframes arr-letter-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-/* La ventana del isotipo "respira" (header y estados activos) */
-.ventana-viva .window-light {
-  animation: arr-breathe 4s ease-in-out infinite;
-}
-@keyframes arr-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

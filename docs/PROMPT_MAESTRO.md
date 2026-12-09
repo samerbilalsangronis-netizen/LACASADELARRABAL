@@ -64,22 +64,33 @@ No inventar información comercial, ingredientes, valores nutricionales, certifi
 
 Una web visualmente impactante, elegante, orgánica, cálida y profesional, que transmita bienestar, alimentación consciente, comida casera, confianza, cercanía, frescura, calidad, personalización y equilibrio.
 
-### Paleta (valores exactos del logo oficial)
+### Paleta v2 (cálida y luminosa)
+
+El logo mantiene sus colores (verde bosque y dorado). La web suma terracota y salvia para darle carácter casero y no quedar en la fórmula "premium oscura".
 
 | Token | Hex | Uso |
 |---|---|---|
-| Verde bosque | `#0E2A22` | Fondo principal oscuro, logo |
-| Verde profundo | `#173E34` | Superficies y secciones alternas |
-| Dorado mate | `#C29A5B` | Trazos, detalles y líneas finas (no metálico, sin brillos) |
-| Marfil / crema | `#F3ECDD` | Fondos claros y texto sobre verde |
-| Verde hoja | `#7A9A5A` | Acentos orgánicos y estados positivos |
-| Luz de ventana | `#F2C46D` | Único acento cálido (CTA, destacados, poco uso) |
-| Carbón | `#19201C` | Texto sobre fondos claros |
+| Papel | `#F7F0E3` | Fondo base |
+| Crema | `#EFE4CF` | Superficies y bloques |
+| Verde bosque | `#0E2A22` | Texto, botones oscuros y pie (color del logo) |
+| Terracota | `#C4583A` | Acento principal, CTA y una sección |
+| Salvia | `#B5C19A` | Sección de entregas |
+| Verde hoja | `#6F8A4F` | Detalles orgánicos |
+| Luz de ventana | `#F2C46D` | Contadores, stickers y estados activos |
+| Dorado | `#C29A5B` | Solo en el logo y en trazos finos |
 
 ### Tipografía
 
-- **Titulares:** EB Garamond, la misma familia del logo, en versalitas o mayúsculas espaciadas.
-- **Textos, formularios y UI:** una sans moderna y legible (Inter).
+- **Títulos:** Fraunces (serif suave y cálida, con itálicas expresivas en terracota).
+- **Textos y UI:** DM Sans.
+
+### Recursos de personalidad
+
+- Patrón de **mantel cuadrillé** en terracota, salvia o crema.
+- Fotos de platos **recortadas con forma de casita**.
+- **Stickers** amarillos inclinados.
+- Botones con sombra plana desplazada.
+- Separadores punteados.
 
 ### Criterios visuales obligatorios
 
@@ -94,13 +105,12 @@ La web debe parecer diseñada específicamente para La Casa del Arrabal por un e
 
 ### 4.1 Dirección de movimiento: la casa como hilo conductor
 
-En lugar de una mascota, el **trazo de la casa del logo** acompaña la experiencia:
+1. **Intro (≈2,6 s):** se dibuja el logo y la casa vuela hasta su lugar en la cabecera.
+2. **Portada narrativa (scroll fijo):** titular → se enciende la ventana → la comida aparece en los vidrios → la cámara entra por la ventana → "Pasá, que ya está la comida".
+3. **Menú:** a la izquierda, una casita fija muestra el plato que se está mirando; a la derecha, la lista se recorre con el scroll.
+4. **Cómo funciona:** una línea amarilla recorre los pasos y los va encendiendo.
 
-- La ventana encendida (`#F2C46D`) es el símbolo de "hogar": se repite como indicador activo, en el contador del carrito y en los estados de éxito.
-- Las líneas doradas se **dibujan con el scroll** (stroke-dashoffset) para separar secciones.
-- Las fotos de los platos entran con revelados suaves (máscara y desplazamiento corto), nunca con rebotes.
-- Tecnología: **Motion** (motion.dev) para React. Easing base `cubic-bezier(.65,0,.35,1)`.
-- Respetar siempre `prefers-reduced-motion`.
+Se usa Motion con el easing `cubic-bezier(.65,0,.35,1)` y siempre se respeta `prefers-reduced-motion`.
 
 ---
 
@@ -108,7 +118,7 @@ En lugar de una mascota, el **trazo de la casa del logo** acompaña la experienc
 
 Integrar la animación oficial (`docs/referencias/logo-animado.html`) usando el SVG oficial **tal cual**. No redibujarlo, reinterpretarlo ni sustituirlo.
 
-Secuencia (≈4,1 s en total):
+Secuencia original ≈4,1 s, acelerada a ≈2,6 s en la web:
 
 1. Fondo verde con fundido (0–0,4 s).
 2. Tejado, chimenea y paredes trazados a mano (0,2–1,5 s).
@@ -117,7 +127,7 @@ Secuencia (≈4,1 s en total):
 5. Arco circular (2,0–2,6 s).
 6. Nombre letra a letra (2,6–3,3 s).
 7. Líneas y lema (3,3–3,7 s), loto (3,7–4,1 s).
-8. Transición a la home: el logo se desvanece y la página aparece debajo.
+8. Transición a la home: la casa vuela hasta la cabecera y el resto del logo se desvanece.
 
 Reglas:
 

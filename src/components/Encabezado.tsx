@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useCarrito } from "./carrito/CarritoProvider";
 
 const enlaces = [
-  { href: "#menu", texto: "Menú semanal" },
+  { href: "#menu", texto: "Menú" },
   { href: "#como-funciona", texto: "Cómo funciona" },
   { href: "#entregas", texto: "Entregas" },
   { href: "#preguntas", texto: "Preguntas" },
@@ -24,17 +24,22 @@ export function Encabezado() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${
-        solido || menuAbierto
-          ? "bg-bosque/95 backdrop-blur-sm"
-          : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-500 ${
+        solido || menuAbierto ? "bg-papel/95 shadow-[0_1px_0_rgb(14_42_34/0.08)] backdrop-blur-sm" : ""
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20">
-        <a href="#inicio" className="flex items-center gap-3 text-crema">
+        <a href="#inicio" className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/isotipo.svg" alt="" className="h-9 w-auto md:h-10" />
-          <span className="versalitas whitespace-nowrap text-base leading-none sm:text-lg md:text-xl">
+          <img
+            id="marca-header"
+            src="/brand/isotipo.svg"
+            alt=""
+            width={44}
+            height={40}
+            className="h-10 w-auto md:h-11"
+          />
+          <span className="titulo whitespace-nowrap text-lg leading-none md:text-xl">
             La Casa del Arrabal
           </span>
         </a>
@@ -44,27 +49,25 @@ export function Encabezado() {
             <a
               key={e.href}
               href={e.href}
-              className="text-sm text-crema/80 transition-colors hover:text-ventana"
+              className="text-sm font-medium text-bosque/75 transition-colors hover:text-terracota"
             >
               {e.texto}
             </a>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setAbierto(true)}
-            className="relative flex items-center gap-2 whitespace-nowrap rounded-full border border-dorado/50 px-3 py-2 text-sm text-crema transition-colors hover:border-dorado sm:px-4"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-bosque px-3 py-2 text-sm font-medium text-papel transition-colors hover:bg-terracota sm:px-4"
             aria-label={`Ver tu pedido: ${totalViandas} viandas`}
           >
             <span className="hidden sm:inline">Tu pedido</span>
-            <svg className="sm:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z" /></svg>
+            <svg className="sm:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z" /></svg>
             <span
-              className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-semibold transition-colors ${
-                totalViandas > 0
-                  ? "bg-ventana text-bosque"
-                  : "bg-crema/10 text-crema/70"
+              className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${
+                totalViandas > 0 ? "bg-ventana text-bosque" : "bg-papel/15 text-papel/80"
               }`}
             >
               {totalViandas}
@@ -72,12 +75,12 @@ export function Encabezado() {
           </button>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center text-crema md:hidden"
+            className="grid h-10 w-10 place-items-center md:hidden"
             onClick={() => setMenuAbierto((v) => !v)}
             aria-expanded={menuAbierto}
             aria-label="Abrir menú"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
               {menuAbierto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
             </svg>
           </button>
@@ -85,13 +88,13 @@ export function Encabezado() {
       </div>
 
       {menuAbierto && (
-        <nav className="border-t border-dorado/20 px-5 pb-6 md:hidden" aria-label="Móvil">
+        <nav className="border-t border-bosque/10 px-5 pb-6 md:hidden" aria-label="Móvil">
           {enlaces.map((e) => (
             <a
               key={e.href}
               href={e.href}
               onClick={() => setMenuAbierto(false)}
-              className="block border-b border-crema/10 py-4 font-serif text-2xl text-crema"
+              className="titulo block border-b border-bosque/10 py-4 text-3xl"
             >
               {e.texto}
             </a>

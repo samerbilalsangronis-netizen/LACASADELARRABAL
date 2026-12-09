@@ -42,7 +42,8 @@ const inicial: Datos = {
 export function PanelPedido() {
   const { abierto, setAbierto, items, totalViandas, totalImporte, faltan, cambiar } =
     useCarrito();
-  const [paso, setPaso] = useState<"resumen" | "datos" | "enviado">("resumen");
+  const [pasoElegido, setPaso] = useState<"resumen" | "datos" | "enviado">("resumen");
+  const paso = items.length === 0 && pasoElegido !== "enviado" ? "resumen" : pasoElegido;
   const [datos, setDatos] = useState<Datos>(inicial);
   const [copiado, setCopiado] = useState(false);
 
@@ -57,9 +58,6 @@ export function PanelPedido() {
     };
   }, [abierto, setAbierto]);
 
-  useEffect(() => {
-    if (totalViandas === 0) setPaso("resumen");
-  }, [totalViandas]);
 
   const set = <K extends keyof Datos>(k: K, v: Datos[K]) =>
     setDatos((d) => ({ ...d, [k]: v }));
@@ -112,7 +110,7 @@ export function PanelPedido() {
       {abierto && (
         <>
           <motion.div
-            className="fixed inset-0 z-50 bg-carbon/60"
+            className="fixed inset-0 z-50 bg-bosque/60"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -122,7 +120,7 @@ export function PanelPedido() {
             role="dialog"
             aria-modal="true"
             aria-label="Tu pedido"
-            className="grano fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-crema"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-papel"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
@@ -130,8 +128,8 @@ export function PanelPedido() {
           >
             <div className="flex items-center justify-between border-b border-bosque/15 px-6 py-5">
               <div>
-                <p className="rotulo text-dorado">{menu.semana}</p>
-                <h2 className="versalitas mt-1 text-3xl text-bosque">Tu pedido</h2>
+                <p className="rotulo text-terracota">{menu.semana}</p>
+                <h2 className="titulo mt-1 text-4xl text-bosque">Tu pedido</h2>
               </div>
               <button
                 type="button"
@@ -146,11 +144,11 @@ export function PanelPedido() {
             <div className="flex-1 overflow-y-auto px-6 py-6">
               {items.length === 0 && (
                 <div className="py-16 text-center">
-                  <p className="font-serif text-2xl text-bosque">Todavía no elegiste viandas.</p>
+                  <p className="titulo text-2xl text-bosque">Todavía no elegiste viandas.</p>
                   <a
                     href="#menu"
                     onClick={() => setAbierto(false)}
-                    className="mt-6 inline-block text-sm text-bosque underline decoration-dorado underline-offset-4"
+                    className="mt-6 inline-block text-sm text-bosque underline decoration-terracota underline-offset-4"
                   >
                     Ver el menú de la semana
                   </a>
@@ -161,12 +159,12 @@ export function PanelPedido() {
                 <ul className="divide-y divide-bosque/10">
                   {items.map(({ vianda, cantidad }) => (
                     <li key={vianda.id} className="flex gap-4 py-4">
-                      <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-profundo">
+                      <div className="relative h-20 w-16 shrink-0 overflow-hidden bg-bosque">
                         <Image src={vianda.foto} alt="" fill sizes="64px" className="object-cover" />
                       </div>
                       <div className="flex-1">
-                        <p className="font-serif text-lg leading-tight text-bosque">{vianda.nombre}</p>
-                        <p className="mt-1 text-sm text-carbon/60">{precio(vianda.precio)} c/u</p>
+                        <p className="titulo text-lg leading-tight text-bosque">{vianda.nombre}</p>
+                        <p className="mt-1 text-sm text-bosque/60">{precio(vianda.precio)} c/u</p>
                         <div className="mt-2 flex items-center gap-3">
                           <button type="button" onClick={() => cambiar(vianda.id, -1)} className="h-7 w-7 rounded-full border border-bosque/30 text-bosque" aria-label={`Quitar una ${vianda.nombre}`}>−</button>
                           <span className="tabular-nums">{cantidad}</span>
@@ -197,7 +195,7 @@ export function PanelPedido() {
                   <Opciones label="Horario" opciones={menu.franjas} valor={datos.franja} onChange={(v) => set("franja", v)} />
                   <Opciones label="Envase" opciones={negocio.envases} valor={datos.envase} onChange={(v) => set("envase", v)} />
                   <Opciones label="Método de pago" opciones={negocio.mediosDePago} valor={datos.pago} onChange={(v) => set("pago", v)} />
-                  <label className="flex cursor-pointer items-center gap-3 text-carbon">
+                  <label className="flex cursor-pointer items-center gap-3 text-bosque">
                     <input type="checkbox" checked={datos.sinSal} onChange={(e) => set("sinSal", e.target.checked)} className="h-5 w-5 accent-bosque" />
                     Quiero mis viandas sin sal
                   </label>
@@ -210,17 +208,17 @@ export function PanelPedido() {
               {paso === "enviado" && (
                 <div className="py-10 text-center">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/brand/isotipo.svg" alt="" className="mx-auto h-20 w-auto rounded-full bg-bosque p-3" />
-                  <p className="mt-6 font-serif text-3xl text-bosque">¡Gracias!</p>
+                  <img src="/brand/isotipo.svg" alt="" className="mx-auto h-24 w-auto" />
+                  <p className="mt-6 titulo text-3xl text-bosque">¡Gracias!</p>
                   {negocio.whatsapp ? (
-                    <p className="mt-3 text-carbon/70">Te abrimos WhatsApp con tu pedido listo para enviar.</p>
+                    <p className="mt-3 text-bosque/70">Te abrimos WhatsApp con tu pedido listo para enviar.</p>
                   ) : (
-                    <p className="mt-3 text-carbon/70">
+                    <p className="mt-3 text-bosque/70">
                       {copiado ? "Copiamos el resumen de tu pedido. " : ""}
                       Te abrimos nuestro formulario para confirmarlo: completalo con las mismas viandas.
                     </p>
                   )}
-                  <a href={negocio.formularioPedidos} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm text-bosque underline decoration-dorado underline-offset-4">
+                  <a href={negocio.formularioPedidos} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm text-bosque underline decoration-terracota underline-offset-4">
                     Abrir el formulario de nuevo
                   </a>
                 </div>
@@ -228,13 +226,13 @@ export function PanelPedido() {
             </div>
 
             {items.length > 0 && paso !== "enviado" && (
-              <div className="border-t border-bosque/15 bg-crema px-6 py-5">
+              <div className="border-t border-bosque/15 bg-papel px-6 py-5">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-carbon/70">{plural(totalViandas, "vianda", "viandas")}</span>
-                  <span className="font-serif text-2xl text-bosque tabular-nums">{precio(totalImporte)}</span>
+                  <span className="text-bosque/70">{plural(totalViandas, "vianda", "viandas")}</span>
+                  <span className="titulo text-2xl text-bosque tabular-nums">{precio(totalImporte)}</span>
                 </div>
                 {faltan > 0 && (
-                  <p className="mt-2 text-sm text-carbon/70">
+                  <p className="mt-2 text-sm text-bosque/70">
                     Agregá {faltan} más para llegar al mínimo de {menu.pedidoMinimo}.
                   </p>
                 )}
@@ -243,7 +241,7 @@ export function PanelPedido() {
                     type="button"
                     disabled={faltan > 0}
                     onClick={() => setPaso("datos")}
-                    className="mt-4 w-full rounded-full bg-bosque py-4 text-crema transition-colors hover:bg-profundo disabled:cursor-not-allowed disabled:opacity-40"
+                    className="mt-4 w-full rounded-full bg-terracota py-4 font-semibold text-papel shadow-[3px_3px_0_var(--color-bosque)] transition-colors hover:bg-terracota-osc disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     Continuar con la entrega
                   </button>
@@ -252,7 +250,7 @@ export function PanelPedido() {
                     <button type="button" onClick={() => setPaso("resumen")} className="rounded-full border border-bosque/30 px-5 py-4 text-bosque">
                       Volver
                     </button>
-                    <button type="submit" form="form-pedido" className="flex-1 rounded-full bg-bosque py-4 text-crema transition-colors hover:bg-profundo">
+                    <button type="submit" form="form-pedido" className="flex-1 rounded-full bg-terracota py-4 font-semibold text-papel shadow-[3px_3px_0_var(--color-bosque)] transition-colors hover:bg-terracota-osc">
                       {negocio.whatsapp ? "Enviar por WhatsApp" : "Confirmar pedido"}
                     </button>
                   </div>
@@ -267,12 +265,12 @@ export function PanelPedido() {
 }
 
 const inputCls =
-  "mt-2 w-full border-b border-bosque/30 bg-transparent py-2 text-carbon outline-none transition-colors focus:border-dorado";
+  "mt-2 w-full border-b border-bosque/30 bg-transparent py-2 text-bosque outline-none transition-colors focus:border-terracota";
 
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="rotulo text-carbon/60">{label}</span>
+      <span className="rotulo text-bosque/60">{label}</span>
       {children}
     </label>
   );
@@ -291,15 +289,15 @@ function Opciones({
 }) {
   return (
     <fieldset>
-      <legend className="rotulo text-carbon/60">{label}</legend>
+      <legend className="rotulo text-bosque/60">{label}</legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {opciones.map((o) => (
           <label
             key={o}
             className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors ${
               valor === o
-                ? "border-bosque bg-bosque text-crema"
-                : "border-bosque/25 text-carbon hover:border-bosque/60"
+                ? "border-bosque bg-bosque text-papel"
+                : "border-bosque/25 text-bosque hover:border-bosque/60"
             }`}
           >
             <input

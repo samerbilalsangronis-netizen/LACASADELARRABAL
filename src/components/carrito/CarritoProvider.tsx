@@ -37,6 +37,8 @@ export function CarritoProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const guardado = localStorage.getItem(CLAVE);
+      // Se lee después de hidratar para no desajustar el HTML del servidor.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (guardado) setCantidades(JSON.parse(guardado));
     } catch {
       /* carrito corrupto: se ignora */

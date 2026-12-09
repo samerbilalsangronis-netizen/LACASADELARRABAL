@@ -1,17 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { EB_Garamond, Inter } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { scriptIntro } from "@/components/intro/Intro";
 
-const garamond = EB_Garamond({
-  variable: "--font-garamond",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  axes: ["SOFT", "WONK", "opsz"],
   style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const dmsans = DM_Sans({
+  variable: "--font-dmsans",
   subsets: ["latin"],
 });
 
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E2A22",
+  themeColor: "#F7F0E3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-AR"
-      className={`${garamond.variable} ${inter.variable} antialiased`}
+      className={`${fraunces.variable} ${dmsans.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
