@@ -37,6 +37,7 @@ export function Portada() {
   const escala = useTransform(p, [0.46, 0.86], [1, 30], { clamp: true });
   const vista = useTransform(p, [0.8, 0.88], [0, 1]);
   const vistaTextoOp = useTransform(p, [0.86, 0.94], [0, 1]);
+  const marco = useTransform(p, [0.86, 0.94], [1, 0]);
   const vistaTextoY = useTransform(p, [0.86, 0.94], [40, 0]);
   const pista = useTransform(p, [0, 0.06], [1, 0]);
 
@@ -106,21 +107,11 @@ export function Portada() {
 
         {/* Vista a través de la ventana: la comida, partida por el marco */}
         <motion.div style={{ opacity: vista }} className="absolute inset-0 z-20">
-          <div className="grid h-full w-full grid-cols-2 grid-rows-2 gap-3 bg-bosque md:gap-4">
-            {["0% 0%", "100% 0%", "0% 100%", "100% 100%"].map((pos) => (
-              <div key={pos} className="relative overflow-hidden">
-                <Image
-                  src={FOTO}
-                  alt=""
-                  fill
-                  sizes="50vw"
-                  className="object-cover"
-                  style={{ objectPosition: pos, transform: "scale(2)", transformOrigin: pos }}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="absolute inset-0 bg-bosque/45" />
+          {/* Una sola foto continua (como en los vidrios) y el marco de la ventana encima */}
+          <Image src={FOTO} alt="" fill sizes="100vw" className="object-cover object-center" />
+          <motion.div style={{ opacity: marco }} aria-hidden className="absolute inset-y-0 left-1/2 w-3 -translate-x-1/2 bg-bosque md:w-4" />
+          <motion.div style={{ opacity: marco }} aria-hidden className="absolute inset-x-0 top-1/2 h-3 -translate-y-1/2 bg-bosque md:h-4" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(14_42_34/0.55),rgb(14_42_34/0.3)_70%)]" />
           <motion.div
             style={{ opacity: vistaTextoOp, y: vistaTextoY }}
             className="absolute inset-0 grid place-items-center px-5 text-center text-papel"
