@@ -68,7 +68,7 @@ export function Portada() {
           </Aparece>
           <Aparece listo={listo} delay={1.05}>
             <p className="mx-auto mt-3 max-w-md text-marfil/70 md:text-lg">
-              Viandas caseras con menú nuevo cada semana. {menu.semana}.
+              {menu.semana}. Elegí tus platos y comé como en casa.
             </p>
           </Aparece>
           <Aparece listo={listo} delay={1.2}>
@@ -139,6 +139,18 @@ function Cartel({ listo, reducido }: { listo: boolean; reducido: boolean }) {
             priority
             className="relative h-auto w-full drop-shadow-[0_18px_28px_rgb(0_0_0/0.6)]"
           />
+          {/* Chapita colgada del cartel */}
+          <motion.span
+            className="relative -mt-2 block origin-top"
+            animate={listo && !reducido ? { rotate: [0, -3, 0, 3, 0] } : undefined}
+            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 2.4 }}
+          >
+            <span className="mx-auto flex w-24 justify-between px-3" aria-hidden="true">
+              <span className="h-4 w-1 rounded-full bg-[repeating-linear-gradient(180deg,var(--color-oro)_0_4px,transparent_4px_6px)]" />
+              <span className="h-4 w-1 rounded-full bg-[repeating-linear-gradient(180deg,var(--color-oro)_0_4px,transparent_4px_6px)]" />
+            </span>
+            <span className="chapa !rotate-0">Viandas caseras · Menú semanal</span>
+          </motion.span>
         </motion.span>
       </motion.span>
     </h1>

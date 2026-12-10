@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { negocio } from "@/data/negocio";
 import { opiniones, type Opinion } from "@/data/opiniones";
+import { Divisor } from "../filete/Adornos";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 const GIROS = [-3, 2, -1.5, 3, -2.5, 1.5];
@@ -16,10 +17,11 @@ export function Opiniones() {
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
-            <p className="rotulo text-oro">Lo que opinan nuestros clientes</p>
+            <p className="chapa">Lo que opinan nuestros clientes</p>
             <h2 className="titulo mt-3 text-6xl text-marfil md:text-8xl">
               Sus mesas, <span className="titulo-ital letra-oro">nuestra comida.</span>
             </h2>
+            <Divisor className="mt-6" />
           </div>
           <p className="text-lg leading-relaxed text-marfil/80">
             {hay

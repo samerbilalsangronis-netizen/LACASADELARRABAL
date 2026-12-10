@@ -12,6 +12,7 @@ import { menu } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
 import Image from "next/image";
+import { Divisor } from "../filete/Adornos";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
@@ -34,10 +35,11 @@ export function ComoFunciona() {
     <section id="como-funciona" className="fondo-vino relative overflow-hidden py-24 text-marfil md:py-32">
       <Image src="/filete/hoja-der.webp" alt="" width={460} height={343} aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 hidden w-72 opacity-90 lg:block" />
       <div className="mx-auto max-w-6xl px-5">
-        <p className="rotulo text-oro">Cómo funciona</p>
+        <p className="chapa">Cómo funciona</p>
         <h2 className="titulo mt-3 max-w-3xl text-6xl md:text-8xl">
           Tu semana, <span className="titulo-ital letra-oro">resuelta.</span>
         </h2>
+        <Divisor className="mt-6" />
 
         <div ref={ref} className="relative mt-16">
           {/* Línea que recorre los pasos: vertical en móvil, horizontal en escritorio */}
@@ -67,7 +69,7 @@ function Paso({ i, t, d, progreso }: { i: number; t: string; d: string; progreso
         style={{ opacity: encendido, scale: escala }}
         className="relative grid h-20 w-20 shrink-0 place-items-center"
       >
-        <Image src="/filete/medallon.webp" alt="" width={700} height={717} className="absolute inset-0 h-full w-full" />
+        <Image src="/filete/medallon.webp" alt="" width={700} height={717} className="absolute inset-0 h-full w-full object-contain" />
         <span className="titulo letra-oro relative -mt-1.5 text-3xl">{i + 1}</span>
       </motion.span>
       <div>
@@ -92,6 +94,7 @@ export function Entregas() {
         <div className="grid gap-10 md:grid-cols-2 md:items-end">
           <h2 className="titulo text-6xl text-marfil md:text-8xl">
             De nuestra casa <span className="titulo-ital letra-celeste">a la tuya.</span>
+            <Divisor className="mt-6" />
           </h2>
           <p className="text-lg leading-relaxed text-marfil/75">
             Cada vianda trae {menu.porcion.join(", ").replace(/, ([^,]*)$/, " y $1")}. Todas a{" "}
@@ -138,6 +141,7 @@ export function Preguntas() {
           <h2 className="titulo text-6xl text-marfil md:text-7xl">
             Lo que más <span className="titulo-ital letra-oro">nos preguntan</span>
           </h2>
+          <Divisor className="mt-6" />
           <div className="mt-10 hidden items-end gap-2 md:flex" aria-hidden="true">
             <Image src="/filete/flor-roja.webp" alt="" width={460} height={408} className="w-28 -rotate-12" />
             <Image src="/filete/flor-celeste.webp" alt="" width={460} height={385} className="w-20" />

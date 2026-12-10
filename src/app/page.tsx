@@ -6,6 +6,7 @@ import { Intro } from "@/components/intro/Intro";
 import { logoSvg } from "@/components/intro/logo-svg";
 import { MenuSemanal } from "@/components/menu/MenuSemanal";
 import { Banda } from "@/components/secciones/Banda";
+import { CartelFrase } from "@/components/filete/Adornos";
 import { Opiniones } from "@/components/secciones/Opiniones";
 import { Portada } from "@/components/secciones/Portada";
 import {
@@ -25,8 +26,10 @@ export default function Inicio() {
         <MenuSemanal />
         <Banda />
         <ComoFunciona />
+        <CartelFrase frase="Barriga llena, corazón contento." firma="Dicho de la casa" />
         <Entregas />
         <Opiniones />
+        <CartelFrase frase="Como en casa, en ningún lado." />
         <Preguntas />
       </main>
       <Pie />

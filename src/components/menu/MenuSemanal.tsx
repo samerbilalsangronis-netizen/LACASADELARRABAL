@@ -9,6 +9,7 @@ import { precio } from "@/lib/formato";
 import CircularText from "@/components/bits/CircularText";
 import ClickSpark from "@/components/bits/ClickSpark";
 import { useCarrito } from "../carrito/CarritoProvider";
+import { Divisor } from "../filete/Adornos";
 
 const CHISPAS = ["#c22433", "#e8b64a", "#74b9e6"];
 
@@ -46,10 +47,11 @@ export function MenuSemanal() {
             </div>
           </div>
           <div>
-            <p className="rotulo text-oro">{menu.semana}</p>
+            <p className="chapa">{menu.semana}</p>
             <h2 className="titulo mt-3 text-6xl text-marfil md:text-8xl">
               El menú <span className="titulo-ital letra-oro">de la semana</span>
             </h2>
+            <Divisor className="mt-6" />
           </div>
           <p className="max-w-sm text-lg leading-relaxed text-marfil/70">
             Elegí hasta 2 de cada plato y combiná modalidades. El pedido mínimo es de{" "}

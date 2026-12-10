@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Berkshire_Swash, DM_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 import { scriptIntro } from "@/components/intro/Intro";
 
@@ -8,6 +8,13 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   axes: ["SOFT", "WONK", "opsz"],
   style: ["normal", "italic"],
+});
+
+/** Letra de cartel con firuletes, para las frases y los acentos fileteados. */
+const swash = Berkshire_Swash({
+  variable: "--font-berkshire",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 const dmsans = DM_Sans({
@@ -29,14 +36,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F7F0E3",
+  themeColor: "#0A1712",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-AR"
-      className={`${fraunces.variable} ${dmsans.variable} antialiased`}
+      className={`${fraunces.variable} ${swash.variable} ${dmsans.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
