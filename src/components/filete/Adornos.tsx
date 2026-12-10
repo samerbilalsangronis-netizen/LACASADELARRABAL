@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -39,43 +40,90 @@ export function Divisor({ className = "" }: { className?: string }) {
   );
 }
 
-/** Firulete de esquina dibujado (para los carteles de frases). */
-function Firulete({ className }: { className: string }) {
+/**
+ * Cartel antiguo de chapa con una frase, como las que se pintaban en los
+ * carros y colectivos. Adorno: la cornucopia arriba o dos dragones enfrentados.
+ */
+export function CartelFrase({
+  frase,
+  firma,
+  adorno,
+}: {
+  frase: string;
+  firma?: string;
+  adorno?: "cornucopia" | "dragones";
+}) {
+  const entra = {
+    viewport: { once: true, amount: 0.4 },
+    transition: { duration: 0.9, ease: [0.34, 1.3, 0.64, 1] as const },
+  };
   return (
-    <svg viewBox="0 0 60 60" className={`absolute h-10 w-10 md:h-14 md:w-14 ${className}`} aria-hidden="true">
-      <g fill="none" stroke="var(--color-oro)" strokeWidth="2.4" strokeLinecap="round">
-        <path d="M6 54 V22 C6 10 14 6 24 6 H54" />
-        <path d="M12 46 C12 30 18 20 30 18 C40 16 44 26 36 30 C30 33 26 27 30 24" />
-      </g>
-      <circle cx="44" cy="12" r="3" fill="var(--color-rojo)" />
-      <circle cx="12" cy="40" r="2.4" fill="var(--color-celeste)" />
-    </svg>
+    <div className="overflow-hidden bg-noche px-5 py-16 md:py-20">
+      <div className="relative mx-auto max-w-5xl">
+        {adorno === "cornucopia" && (
+          <motion.div
+            {...entra}
+            initial={{ opacity: 0, y: 30, scale: 0.8 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            className="relative z-10 mx-auto -mb-[6%] w-[min(60vw,300px)]"
+            aria-hidden="true"
+          >
+            <Image src="/filete/cornucopia.webp" alt="" width={800} height={575} className="h-auto w-full drop-shadow-[0_10px_18px_rgb(0_0_0/0.5)]" />
+          </motion.div>
+        )}
+        <div className="flex items-center justify-center gap-2">
+          {adorno === "dragones" && (
+            <motion.div
+              {...entra}
+              initial={{ opacity: 0, x: -60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="hidden w-48 shrink-0 -scale-x-100 md:block"
+              aria-hidden="true"
+            >
+              <Image src="/filete/dragon.webp" alt="" width={700} height={582} className="h-auto w-full" />
+            </motion.div>
+          )}
+          <motion.figure
+            {...entra}
+            initial={{ opacity: 0, y: 30, rotate: -2 }}
+            whileInView={{ opacity: 1, y: 0, rotate: -0.6 }}
+            className="relative w-full max-w-3xl"
+          >
+            <Image src="/filete/chapa-cartel.webp" alt="" width={1600} height={525} className="h-auto w-full drop-shadow-[0_20px_30px_rgb(0_0_0/0.55)]" />
+            <div className="absolute inset-x-[12%] inset-y-[20%] flex flex-col items-center justify-center text-center">
+              <blockquote className="letra-cartel letra-oro text-[clamp(1.2rem,5.6vw,3.2rem)] leading-[1.1]">{frase}</blockquote>
+              {firma && (
+                <figcaption className="mt-[2%] text-[clamp(0.5rem,1.4vw,0.75rem)] font-semibold uppercase tracking-[0.25em] text-marfil/60">
+                  {firma}
+                </figcaption>
+              )}
+            </div>
+          </motion.figure>
+          {adorno === "dragones" && (
+            <motion.div
+              {...entra}
+              initial={{ opacity: 0, x: 60 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              className="hidden w-48 shrink-0 md:block"
+              aria-hidden="true"
+            >
+              <Image src="/filete/dragon.webp" alt="" width={700} height={582} className="h-auto w-full" />
+            </motion.div>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
-/**
- * Cartel antiguo con una frase, como las que se pintaban en los carros y
- * colectivos: chapa laqueada, doble filete de oro y rojo, letra de cartel.
- */
-export function CartelFrase({ frase, firma }: { frase: string; firma?: string }) {
+/** Luz de farol que titila apenas. */
+export function LuzFarol({ className }: { className: string }) {
   return (
-    <div className="bg-noche px-5 py-16 md:py-20">
-      <motion.figure
-        initial={{ opacity: 0, y: 30, rotate: -2 }}
-        whileInView={{ opacity: 1, y: 0, rotate: -0.6 }}
-        viewport={{ once: true, amount: 0.5 }}
-        transition={{ duration: 0.9, ease: [0.34, 1.3, 0.64, 1] }}
-        className="relative mx-auto max-w-3xl rounded-[1.4rem] bg-[radial-gradient(ellipse_at_50%_30%,#1b3a2d,#0a1712_75%)] px-10 py-10 text-center shadow-[inset_0_0_0_3px_var(--color-oro),inset_0_0_0_7px_#0a1712,inset_0_0_0_9px_var(--color-rojo),0_24px_50px_rgb(0_0_0/0.55)] md:px-20 md:py-14"
-      >
-        <Firulete className="left-3 top-3" />
-        <Firulete className="right-3 top-3 -scale-x-100" />
-        <Firulete className="bottom-3 left-3 -scale-y-100" />
-        <Firulete className="bottom-3 right-3 -scale-100" />
-        <blockquote className="letra-cartel letra-oro text-[clamp(2rem,5.4vw,3.8rem)] leading-[1.15]">{frase}</blockquote>
-        {/* Cinta celeste y blanca */}
-        <div className="mx-auto mt-5 h-2.5 w-40 rounded-full bg-[linear-gradient(180deg,var(--color-celeste)_0_33%,#fff_33%_66%,var(--color-celeste)_66%)] shadow-[0_2px_0_rgb(0_0_0/0.4)]" aria-hidden="true" />
-        {firma && <figcaption className="mt-4 text-xs font-semibold uppercase tracking-[0.25em] text-marfil/60">{firma}</figcaption>}
-      </motion.figure>
-    </div>
+    <motion.span
+      aria-hidden="true"
+      className={`pointer-events-none absolute rounded-full bg-[radial-gradient(closest-side,rgb(255_214_130/0.75),rgb(242_196_109/0.25)_45%,transparent)] mix-blend-screen ${className}`}
+      animate={{ opacity: [0.85, 1, 0.7, 1, 0.9, 1] }}
+      transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", times: [0, 0.2, 0.35, 0.5, 0.8, 1] }}
+    />
   );
 }

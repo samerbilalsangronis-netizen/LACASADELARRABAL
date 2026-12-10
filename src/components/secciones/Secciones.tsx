@@ -12,7 +12,7 @@ import { menu } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
 import Image from "next/image";
-import { Divisor } from "../filete/Adornos";
+import { Divisor, LuzFarol } from "../filete/Adornos";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
@@ -33,13 +33,33 @@ export function ComoFunciona() {
 
   return (
     <section id="como-funciona" className="fondo-vino relative overflow-hidden py-24 text-marfil md:py-32">
-      <Image src="/filete/hoja-der.webp" alt="" width={460} height={343} aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 hidden w-72 opacity-90 lg:block" />
       <div className="mx-auto max-w-6xl px-5">
-        <p className="chapa">Cómo funciona</p>
-        <h2 className="titulo mt-3 max-w-3xl text-6xl md:text-8xl">
-          Tu semana, <span className="titulo-ital letra-oro">resuelta.</span>
-        </h2>
-        <Divisor className="mt-6" />
+        <div className="grid items-center gap-10 md:grid-cols-[1fr_0.85fr]">
+          <div>
+            <p className="chapa">Cómo funciona</p>
+            <h2 className="titulo mt-3 max-w-3xl text-6xl md:text-8xl">
+              Tu semana, <span className="titulo-ital letra-oro">resuelta.</span>
+            </h2>
+            <Divisor className="mt-6" />
+          </div>
+          <motion.div
+            initial={{ opacity: 0, y: 30, rotate: 3 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 1.2 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.9, ease: [0.34, 1.3, 0.64, 1] }}
+            className="relative"
+          >
+            <Image
+              src="/filete/almacen.webp"
+              alt="Almacén de barrio de noche, con la vidriera iluminada y el toldo a rayas"
+              width={1100}
+              height={825}
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="h-auto w-full rounded-md shadow-[0_24px_50px_rgb(0_0_0/0.55)]"
+            />
+            <LuzFarol className="left-[8%] top-[6%] h-[22%] w-[14%]" />
+          </motion.div>
+        </div>
 
         <div ref={ref} className="relative mt-16">
           {/* Línea que recorre los pasos: vertical en móvil, horizontal en escritorio */}
@@ -119,6 +139,29 @@ export function Entregas() {
             </motion.div>
           ))}
         </div>
+
+        {/* El carro de reparto entra andando */}
+        <motion.div
+          initial="fuera"
+          whileInView="dentro"
+          viewport={{ once: true, amount: 0.5 }}
+          className="relative mt-16 overflow-hidden"
+          aria-hidden="true"
+        >
+          <motion.div
+            variants={{ fuera: { x: "-120vw" }, dentro: { x: "0vw" } }}
+            transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto w-[min(88vw,520px)]"
+          >
+            <motion.div
+              animate={{ y: [0, -3, 0, -2, 0] }}
+              transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <Image src="/filete/carro.webp" alt="" width={900} height={479} className="h-auto w-full drop-shadow-[0_12px_14px_rgb(0_0_0/0.45)]" />
+            </motion.div>
+          </motion.div>
+          <div className="mx-auto mt-1 h-px max-w-3xl bg-[repeating-linear-gradient(90deg,var(--color-oro)_0_14px,transparent_14px_24px)] opacity-60" />
+        </motion.div>
       </div>
     </section>
   );
@@ -142,10 +185,9 @@ export function Preguntas() {
             Lo que más <span className="titulo-ital letra-oro">nos preguntan</span>
           </h2>
           <Divisor className="mt-6" />
-          <div className="mt-10 hidden items-end gap-2 md:flex" aria-hidden="true">
-            <Image src="/filete/flor-roja.webp" alt="" width={460} height={408} className="w-28 -rotate-12" />
-            <Image src="/filete/flor-celeste.webp" alt="" width={460} height={385} className="w-20" />
-            <Image src="/filete/flor-roja-2.webp" alt="" width={460} height={412} className="w-24 rotate-12" />
+          <div className="relative mt-10 hidden w-44 md:block" aria-hidden="true">
+            <Image src="/filete/farol.webp" alt="" width={520} height={984} className="h-auto w-full" />
+            <LuzFarol className="-left-[14%] -top-[4%] h-[26%] w-[60%]" />
           </div>
         </div>
         <div className="divide-y divide-oro/25 border-y border-oro/25">
@@ -170,7 +212,8 @@ export function Pie() {
   return (
     <footer className="fondo-noche pb-36 text-marfil">
       <div className="guarda" aria-hidden="true" />
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pt-20 text-center">
+      <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pt-16 text-center">
+        <Image src="/filete/silueta.webp" alt="" width={1600} height={340} aria-hidden="true" className="mb-10 h-auto w-full max-w-3xl opacity-95" />
         <Image src="/filete/cartel.webp" alt="La Casa del Arrabal" width={1600} height={533} className="h-auto w-full max-w-md" />
         <p className="titulo-ital mt-4 text-xl text-oro">El bienestar empieza en casa</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
