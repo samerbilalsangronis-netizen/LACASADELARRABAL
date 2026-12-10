@@ -11,6 +11,7 @@ import {
 import { menu } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
+import { IconoBolsa, IconoCalendario, IconoFreezer, IconoTupper } from "./IconosEntrega";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
@@ -78,10 +79,10 @@ function Paso({ i, t, d, progreso }: { i: number; t: string; d: string; progreso
 
 export function Entregas() {
   const bloques = [
-    { t: "Martes, miércoles y jueves", d: `De ${menu.franjas.join(" o de ")}.`, icono: "🗓" },
-    { t: "Retiro o envío", d: "Retirás por el local coordinando día y horario, o te lo llevamos a tu casa.", icono: "🏠" },
-    { t: "Traé tu tupper", d: "Usá tu envase reutilizable o pedí envases descartables.", icono: "♻" },
-    { t: "Aptas freezer", d: "Todas las viandas se pueden congelar. Organizá tu semana sin apuro.", icono: "❄" },
+    { t: "Martes, miércoles y jueves", d: `De ${menu.franjas.join(" o de ")}.`, Icono: IconoCalendario },
+    { t: "Retiro o envío", d: "Retirás por el local coordinando día y horario, o te lo llevamos a tu casa.", Icono: IconoBolsa },
+    { t: "Traé tu tupper", d: "Usá tu envase reutilizable o pedí envases descartables.", Icono: IconoTupper },
+    { t: "Aptas freezer", d: "Todas las viandas se pueden congelar. Organizá tu semana sin apuro.", Icono: IconoFreezer },
   ];
   return (
     <section id="entregas" className="bg-salvia py-24 md:py-32">
@@ -103,9 +104,11 @@ export function Entregas() {
               whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? 1 : -1 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-              className="rounded-3xl bg-papel p-7 shadow-[4px_4px_0_var(--color-bosque)]"
+              className="group rounded-3xl bg-papel p-7 shadow-[4px_4px_0_var(--color-bosque)]"
             >
-              <span className="text-3xl" aria-hidden="true">{b.icono}</span>
+              <div className="-ml-1 inline-block transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
+                <b.Icono />
+              </div>
               <h3 className="titulo mt-4 text-2xl">{b.t}</h3>
               <p className="mt-2 leading-relaxed text-bosque/70">{b.d}</p>
             </motion.div>
