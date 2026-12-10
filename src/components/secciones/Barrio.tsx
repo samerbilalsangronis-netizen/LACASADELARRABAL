@@ -26,9 +26,12 @@ export function Barrio() {
           transition={{ duration: 0.9, ease: [0.65, 0, 0.35, 1] }}
           className="px-5 pb-12 pt-6 text-center md:absolute md:inset-y-0 md:left-[30%] md:right-[30%] md:flex md:flex-col md:items-center md:justify-center md:p-0"
         >
-          <p className="chapa">Del arrabal a tu mesa</p>
+          <p className="chapa">Planes de alimentación saludable</p>
           <p className="letra-cartel letra-oro mt-4 text-[clamp(2rem,3.6vw,3.6rem)] leading-[1.1]">
-            Cocina de barrio, como las de antes.
+            Comer sano, con alma de arrabal.
+          </p>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-marfil/85 [text-shadow:0_1px_6px_rgb(0_0_0/0.9)] md:text-base">
+            Viandas pensadas por nutricionistas, con porciones medidas y verduras de estación.
           </p>
         </motion.div>
       </div>
