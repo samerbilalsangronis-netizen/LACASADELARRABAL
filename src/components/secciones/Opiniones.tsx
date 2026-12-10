@@ -12,16 +12,16 @@ const GIROS = [-3, 2, -1.5, 3, -2.5, 1.5];
 export function Opiniones() {
   const hay = opiniones.length > 0;
   return (
-    <section id="opiniones" className="overflow-hidden bg-crema py-24 md:py-32">
+    <section id="opiniones" className="fondo-vino overflow-hidden py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
-            <p className="rotulo text-terracota">Lo que opinan nuestros clientes</p>
-            <h2 className="titulo mt-3 text-6xl md:text-8xl">
-              Sus mesas, <span className="titulo-ital text-terracota">nuestra comida.</span>
+            <p className="rotulo text-oro">Lo que opinan nuestros clientes</p>
+            <h2 className="titulo mt-3 text-6xl text-marfil md:text-8xl">
+              Sus mesas, <span className="titulo-ital letra-oro">nuestra comida.</span>
             </h2>
           </div>
-          <p className="text-lg leading-relaxed text-bosque/80">
+          <p className="text-lg leading-relaxed text-marfil/80">
             {hay
               ? "Fotos que comparten quienes ya comen como en casa."
               : "Cuando recibas tus viandas, sacales una foto y etiquetanos. Las mejores aparecen acá."}{" "}
@@ -29,7 +29,7 @@ export function Opiniones() {
               href={negocio.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-bosque underline decoration-terracota decoration-2 underline-offset-4"
+              className="font-semibold text-oro underline decoration-oro/60 decoration-2 underline-offset-4"
             >
               {negocio.instagramUsuario}
             </a>
@@ -66,15 +66,15 @@ function Cinta({ items }: { items: Opinion[] }) {
 function Polaroid({ o, giro, oculto }: { o: Opinion; giro: number; oculto?: boolean }) {
   const contenido = (
     <>
-      <div className="relative aspect-[4/5] w-full overflow-hidden bg-bosque">
+      <Marco>
         <Image src={o.foto} alt={`Foto de @${o.usuario}`} fill sizes="280px" className="object-cover" />
-      </div>
-      <p className="mt-4 text-sm font-semibold text-bosque">@{o.usuario}</p>
-      {o.texto && <p className="titulo-ital mt-1 text-lg leading-snug text-bosque/80">“{o.texto}”</p>}
+      </Marco>
+      <p className="mt-3 text-sm font-semibold text-oro">@{o.usuario}</p>
+      {o.texto && <p className="titulo-ital mt-1 text-lg leading-snug text-marfil/85">“{o.texto}”</p>}
     </>
   );
   const cls =
-    "mr-6 block w-60 shrink-0 bg-papel p-3 pb-5 shadow-[4px_4px_0_var(--color-bosque)] transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:mr-10 md:w-72";
+    "mr-6 block w-60 shrink-0 text-center transition-transform duration-300 hover:rotate-0 hover:-translate-y-1 md:mr-10 md:w-72";
   const props = { className: cls, style: { rotate: `${giro}deg` }, "aria-hidden": oculto || undefined };
   return o.enlace ? (
     <a {...props} href={o.enlace} target="_blank" rel="noopener noreferrer" tabIndex={oculto ? -1 : undefined}>
@@ -99,21 +99,33 @@ function Invitacion() {
           whileInView={{ opacity: 1, y: 0, rotate: GIROS[i] }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
-          className={`group block bg-papel p-3 pb-5 shadow-[4px_4px_0_var(--color-bosque)] ${i > 0 ? "hidden sm:block" : ""}`}
+          className={`group block ${i > 0 ? "hidden sm:block" : ""}`}
         >
-          <div className="grid aspect-[4/5] place-items-center border-2 border-dashed border-bosque/25 text-center transition-colors group-hover:border-terracota">
-            <div className="px-6">
-              <svg viewBox="0 0 24 24" className="mx-auto h-10 w-10 text-terracota" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <Marco>
+            <div className="grid h-full place-items-center bg-noche/80 text-center transition-colors group-hover:bg-noche/60">
+            <div className="px-4">
+              <svg viewBox="0 0 24 24" className="mx-auto h-10 w-10 text-oro" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
               </svg>
-              <p className="titulo mt-4 text-2xl text-bosque">{i === 0 ? "Tu foto acá" : i === 1 ? "Tu mesa acá" : "Tu tupper acá"}</p>
-              <p className="mt-2 text-sm text-bosque/60">Etiquetanos en {negocio.instagramUsuario}</p>
+              <p className="titulo mt-4 text-2xl text-marfil">{i === 0 ? "Tu foto acá" : i === 1 ? "Tu mesa acá" : "Tu tupper acá"}</p>
+              <p className="mt-2 text-sm text-marfil/60">Etiquetanos en {negocio.instagramUsuario}</p>
             </div>
-          </div>
+            </div>
+          </Marco>
         </motion.a>
       ))}
+    </div>
+  );
+}
+
+/** Marco fileteado con la foto (o la invitación) en el hueco. */
+function Marco({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative aspect-[900/1138] w-full">
+      <div className="absolute bottom-[8.6%] left-[7.4%] right-[7.6%] top-[13%] overflow-hidden bg-noche-2">{children}</div>
+      <Image src="/filete/marco.webp" alt="" fill sizes="300px" className="pointer-events-none object-contain" />
     </div>
   );
 }

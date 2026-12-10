@@ -11,7 +11,7 @@ import {
 import { menu } from "@/data/menu";
 import { negocio } from "@/data/negocio";
 import { precio } from "@/lib/formato";
-import { IconoBolsa, IconoCalendario, IconoFreezer, IconoTupper } from "./IconosEntrega";
+import Image from "next/image";
 
 const EASE = [0.65, 0, 0.35, 1] as const;
 
@@ -31,18 +31,19 @@ export function ComoFunciona() {
   const ancho = useTransform(linea, (v) => `${v * 100}%`);
 
   return (
-    <section id="como-funciona" className="mantel mantel-crema bg-terracota py-24 text-papel md:py-32">
+    <section id="como-funciona" className="fondo-vino relative overflow-hidden py-24 text-marfil md:py-32">
+      <Image src="/filete/hoja-der.webp" alt="" width={460} height={343} aria-hidden="true" className="pointer-events-none absolute -right-10 top-10 hidden w-72 opacity-90 lg:block" />
       <div className="mx-auto max-w-6xl px-5">
-        <p className="rotulo text-ventana">Cómo funciona</p>
+        <p className="rotulo text-oro">Cómo funciona</p>
         <h2 className="titulo mt-3 max-w-3xl text-6xl md:text-8xl">
-          Tu semana, <span className="titulo-ital text-ventana">resuelta.</span>
+          Tu semana, <span className="titulo-ital letra-oro">resuelta.</span>
         </h2>
 
         <div ref={ref} className="relative mt-16">
           {/* Línea que recorre los pasos: vertical en móvil, horizontal en escritorio */}
-          <div className="absolute bottom-4 left-[27px] top-4 w-0.5 bg-papel/25 md:bottom-auto md:left-7 md:right-7 md:top-[27px] md:h-0.5 md:w-auto" aria-hidden="true">
-            <motion.div className="h-full w-full origin-top bg-ventana md:hidden" style={{ scaleY: linea }} />
-            <motion.div className="hidden h-full bg-ventana md:block" style={{ width: ancho }} />
+          <div className="absolute bottom-4 left-[39px] top-4 w-0.5 bg-marfil/20 md:bottom-auto md:left-10 md:right-10 md:top-[39px] md:h-0.5 md:w-auto" aria-hidden="true">
+            <motion.div className="h-full w-full origin-top bg-oro md:hidden" style={{ scaleY: linea }} />
+            <motion.div className="hidden h-full bg-oro md:block" style={{ width: ancho }} />
           </div>
 
           <ol className="relative grid gap-12 md:grid-cols-4 md:gap-8">
@@ -58,20 +59,20 @@ export function ComoFunciona() {
 
 function Paso({ i, t, d, progreso }: { i: number; t: string; d: string; progreso: MotionValue<number> }) {
   const umbral = Math.max(0.02, i / 3.2);
-  const fondo = useTransform(progreso, [umbral - 0.02, umbral], ["#c4583a", "#f2c46d"]);
-  const color = useTransform(progreso, [umbral - 0.02, umbral], ["#f7f0e3", "#0e2a22"]);
+  const encendido = useTransform(progreso, [umbral - 0.02, umbral], [0.45, 1]);
   const escala = useTransform(progreso, [umbral - 0.02, umbral, umbral + 0.05], [1, 1.2, 1]);
   return (
     <li className="flex gap-6 md:block">
       <motion.span
-        style={{ backgroundColor: fondo, color, scale: escala }}
-        className="titulo grid h-14 w-14 shrink-0 place-items-center rounded-full border-2 border-ventana text-2xl"
+        style={{ opacity: encendido, scale: escala }}
+        className="relative grid h-20 w-20 shrink-0 place-items-center"
       >
-        {i + 1}
+        <Image src="/filete/medallon.webp" alt="" width={700} height={717} className="absolute inset-0 h-full w-full" />
+        <span className="titulo letra-oro relative -mt-1.5 text-3xl">{i + 1}</span>
       </motion.span>
       <div>
         <h3 className="titulo mt-1 text-4xl md:mt-6">{t}</h3>
-        <p className="mt-3 max-w-xs text-[1.05rem] font-medium leading-relaxed text-papel">{d}</p>
+        <p className="mt-3 max-w-xs text-[1.05rem] font-medium leading-relaxed text-marfil/90">{d}</p>
       </div>
     </li>
   );
@@ -79,21 +80,22 @@ function Paso({ i, t, d, progreso }: { i: number; t: string; d: string; progreso
 
 export function Entregas() {
   const bloques = [
-    { t: "Martes, miércoles y jueves", d: `De ${menu.franjas.join(" o de ")}.`, Icono: IconoCalendario },
-    { t: "Retiro o envío", d: "Retirás por el local coordinando día y horario, o te lo llevamos a tu casa.", Icono: IconoBolsa },
-    { t: "Traé tu tupper", d: "Usá tu envase reutilizable o pedí envases descartables.", Icono: IconoTupper },
-    { t: "Aptas freezer", d: "Todas las viandas se pueden congelar. Organizá tu semana sin apuro.", Icono: IconoFreezer },
+    { t: "Martes, miércoles y jueves", d: `De ${menu.franjas.join(" o de ")}.`, icono: "/filete/icono-1.webp" },
+    { t: "Retiro o envío", d: "Retirás por el local coordinando día y horario, o te lo llevamos a tu casa.", icono: "/filete/icono-2.webp" },
+    { t: "Traé tu tupper", d: "Usá tu envase reutilizable o pedí envases descartables.", icono: "/filete/icono-3.webp" },
+    { t: "Aptas freezer", d: "Todas las viandas se pueden congelar. Organizá tu semana sin apuro.", icono: "/filete/icono-4.webp" },
   ];
   return (
-    <section id="entregas" className="bg-salvia py-24 md:py-32">
+    <section id="entregas" className="fondo-noche relative overflow-hidden py-24 md:py-32">
+      <Image src="/filete/pajaro.webp" alt="" width={460} height={300} aria-hidden="true" className="pointer-events-none absolute right-6 top-10 hidden w-48 md:block" />
       <div className="mx-auto max-w-6xl px-5">
         <div className="grid gap-10 md:grid-cols-2 md:items-end">
-          <h2 className="titulo text-6xl md:text-8xl">
-            De nuestra casa <span className="titulo-ital text-terracota-osc">a la tuya.</span>
+          <h2 className="titulo text-6xl text-marfil md:text-8xl">
+            De nuestra casa <span className="titulo-ital letra-celeste">a la tuya.</span>
           </h2>
-          <p className="text-lg leading-relaxed text-bosque/80">
+          <p className="text-lg leading-relaxed text-marfil/75">
             Cada vianda trae {menu.porcion.join(", ").replace(/, ([^,]*)$/, " y $1")}. Todas a{" "}
-            <strong>{precio(menu.viandas[0].precio)}</strong>.
+            <strong className="text-oro">{precio(menu.viandas[0].precio)}</strong>.
           </p>
         </div>
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -104,13 +106,13 @@ export function Entregas() {
               whileInView={{ opacity: 1, y: 0, rotate: i % 2 ? 1 : -1 }}
               viewport={{ once: true, amount: 0.4 }}
               transition={{ duration: 0.6, delay: i * 0.08, ease: EASE }}
-              className="group rounded-3xl bg-papel p-7 shadow-[4px_4px_0_var(--color-bosque)]"
+              className="group rounded-3xl bg-noche-2/90 p-7 text-center shadow-[inset_0_0_0_1.5px_var(--color-oro-osc),0_14px_30px_rgb(0_0_0/0.35)]"
             >
-              <div className="-ml-1 inline-block transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
-                <b.Icono />
+              <div className="mx-auto w-28 transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110">
+                <Image src={b.icono} alt="" width={420} height={500} className="h-auto w-full drop-shadow-[0_6px_10px_rgb(0_0_0/0.45)]" />
               </div>
-              <h3 className="titulo mt-4 text-2xl">{b.t}</h3>
-              <p className="mt-2 leading-relaxed text-bosque/70">{b.d}</p>
+              <h3 className="titulo mt-5 text-2xl text-oro">{b.t}</h3>
+              <p className="mt-2 leading-relaxed text-marfil/70">{b.d}</p>
             </motion.div>
           ))}
         </div>
@@ -130,21 +132,28 @@ const faqs = [
 
 export function Preguntas() {
   return (
-    <section id="preguntas" className="bg-papel py-24 md:py-32">
+    <section id="preguntas" className="bg-noche py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[0.8fr_1.2fr]">
-        <h2 className="titulo text-6xl md:text-7xl">
-          Lo que más <span className="titulo-ital text-terracota">nos preguntan</span>
-        </h2>
-        <div className="divide-y-2 divide-dashed divide-bosque/15 border-y-2 border-dashed border-bosque/15">
+        <div>
+          <h2 className="titulo text-6xl text-marfil md:text-7xl">
+            Lo que más <span className="titulo-ital letra-oro">nos preguntan</span>
+          </h2>
+          <div className="mt-10 hidden items-end gap-2 md:flex" aria-hidden="true">
+            <Image src="/filete/flor-roja.webp" alt="" width={460} height={408} className="w-28 -rotate-12" />
+            <Image src="/filete/flor-celeste.webp" alt="" width={460} height={385} className="w-20" />
+            <Image src="/filete/flor-roja-2.webp" alt="" width={460} height={412} className="w-24 rotate-12" />
+          </div>
+        </div>
+        <div className="divide-y divide-oro/25 border-y border-oro/25">
           {faqs.map((f) => (
             <details key={f.p} className="group py-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold md:text-2xl">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-xl font-semibold text-marfil md:text-2xl">
                 {f.p}
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-crema text-xl transition-transform duration-300 group-open:rotate-45 group-open:bg-ventana">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-noche-2 text-xl text-oro shadow-[inset_0_0_0_1.5px_var(--color-oro)] transition-transform duration-300 group-open:rotate-45 group-open:bg-rojo group-open:text-marfil">
                   +
                 </span>
               </summary>
-              <p className="mt-4 max-w-xl leading-relaxed text-bosque/70">{f.r}</p>
+              <p className="mt-4 max-w-xl leading-relaxed text-marfil/70">{f.r}</p>
             </details>
           ))}
         </div>
@@ -155,21 +164,22 @@ export function Preguntas() {
 
 export function Pie() {
   return (
-    <footer className="bg-bosque pb-36 pt-20 text-papel">
-      <div className="mx-auto flex max-w-6xl flex-col items-center px-5 text-center">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo.svg" alt="La Casa del Arrabal — El bienestar empieza en casa" className="w-full max-w-sm" />
+    <footer className="fondo-noche pb-36 text-marfil">
+      <div className="guarda" aria-hidden="true" />
+      <div className="mx-auto flex max-w-6xl flex-col items-center px-5 pt-20 text-center">
+        <Image src="/filete/cartel.webp" alt="La Casa del Arrabal" width={1600} height={533} className="h-auto w-full max-w-md" />
+        <p className="titulo-ital mt-4 text-xl text-oro">El bienestar empieza en casa</p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={negocio.instagram} target="_blank" rel="noopener noreferrer" className="rounded-full bg-papel px-6 py-3 text-sm font-semibold text-bosque transition-colors hover:bg-ventana">
+          <a href={negocio.instagram} target="_blank" rel="noopener noreferrer" className="boton-filete px-6 py-3 text-sm">
             Instagram {negocio.instagramUsuario}
           </a>
           {negocio.whatsapp && (
-            <a href={`https://wa.me/${negocio.whatsapp}`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-papel px-6 py-3 text-sm font-semibold text-bosque transition-colors hover:bg-ventana">
+            <a href={`https://wa.me/${negocio.whatsapp}`} target="_blank" rel="noopener noreferrer" className="boton-filete px-6 py-3 text-sm">
               WhatsApp
             </a>
           )}
         </div>
-        <p className="mt-12 text-xs text-papel/50">© 2026 {negocio.nombre}. Las fotos de los platos son ilustrativas.</p>
+        <p className="mt-12 text-xs text-marfil/50">© 2026 {negocio.nombre}. Las fotos de los platos son ilustrativas.</p>
       </div>
     </footer>
   );

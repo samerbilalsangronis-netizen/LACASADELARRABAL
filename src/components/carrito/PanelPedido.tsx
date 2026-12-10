@@ -223,7 +223,7 @@ export function PanelPedido() {
             role="dialog"
             aria-modal="true"
             aria-label="Tu pedido"
-            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-papel"
+            className="fixed inset-y-0 right-0 z-50 flex w-full max-w-md flex-col bg-papel text-bosque shadow-[inset_5px_0_0_var(--color-oro)]"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

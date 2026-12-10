@@ -45,7 +45,7 @@ export function Seguimiento() {
   }, []);
 
   return (
-    <main className="min-h-dvh bg-papel px-5 py-16">
+    <main className="min-h-dvh bg-papel px-5 py-16 text-bosque">
       <div className="mx-auto max-w-lg">
         <Link href="/" className="flex items-center gap-3 text-bosque">
           {/* eslint-disable-next-line @next/next/no-img-element */}

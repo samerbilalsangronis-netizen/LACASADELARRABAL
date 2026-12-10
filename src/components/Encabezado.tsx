@@ -24,8 +24,8 @@ export function Encabezado() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow] duration-500 ${
-        solido || menuAbierto ? "bg-papel/95 shadow-[0_1px_0_rgb(14_42_34/0.08)] backdrop-blur-sm" : ""
+      className={`fixed inset-x-0 top-0 z-40 text-marfil transition-[background-color,box-shadow] duration-500 ${
+        solido || menuAbierto ? "bg-noche/95 shadow-[0_1px_0_var(--color-oro-osc)] backdrop-blur-sm" : ""
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:h-20">
@@ -49,7 +49,7 @@ export function Encabezado() {
             <a
               key={e.href}
               href={e.href}
-              className="text-sm font-medium text-bosque/75 transition-colors hover:text-terracota"
+              className="text-sm font-medium text-marfil/80 transition-colors hover:text-oro"
             >
               {e.texto}
             </a>
@@ -60,14 +60,14 @@ export function Encabezado() {
           <button
             type="button"
             onClick={() => setAbierto(true)}
-            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-bosque px-3 py-2 text-sm font-medium text-papel transition-colors hover:bg-terracota sm:px-4"
+            className="flex items-center gap-2 whitespace-nowrap rounded-full bg-rojo px-3 py-2 text-sm font-medium text-marfil shadow-[inset_0_0_0_1.5px_var(--color-oro)] transition-colors hover:bg-rojo-osc sm:px-4"
             aria-label={`Ver tu pedido: ${totalViandas} viandas`}
           >
             <span className="hidden sm:inline">Tu pedido</span>
             <svg className="sm:hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9H3z" /></svg>
             <span
               className={`grid h-6 min-w-6 place-items-center rounded-full px-1.5 text-xs font-bold ${
-                totalViandas > 0 ? "bg-ventana text-bosque" : "bg-papel/15 text-papel/80"
+                totalViandas > 0 ? "bg-oro text-noche" : "bg-marfil/15 text-marfil/80"
               }`}
             >
               {totalViandas}
@@ -88,13 +88,13 @@ export function Encabezado() {
       </div>
 
       {menuAbierto && (
-        <nav className="border-t border-bosque/10 px-5 pb-6 md:hidden" aria-label="Móvil">
+        <nav className="border-t border-oro/20 px-5 pb-6 md:hidden" aria-label="Móvil">
           {enlaces.map((e) => (
             <a
               key={e.href}
               href={e.href}
               onClick={() => setMenuAbierto(false)}
-              className="titulo block border-b border-bosque/10 py-4 text-3xl"
+              className="titulo block border-b border-oro/15 py-4 text-3xl"
             >
               {e.texto}
             </a>

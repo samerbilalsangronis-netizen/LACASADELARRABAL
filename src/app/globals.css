@@ -17,6 +17,17 @@
   --color-dorado: #c29a5b;
   --color-carbon: #1f2420;
 
+  /* Fileteado porteño: noche, oro, rojo, celeste. */
+  --color-noche: #0a1712;
+  --color-noche-2: #11241c;
+  --color-oro: #e8b64a;
+  --color-oro-osc: #a8771c;
+  --color-rojo: #c22433;
+  --color-rojo-osc: #7c1420;
+  --color-celeste: #74b9e6;
+  --color-azul: #1f4e9c;
+  --color-marfil: #f6ebd2;
+
   --font-display: var(--font-fraunces), Georgia, serif;
   --font-sans: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
 
@@ -29,19 +40,19 @@ html {
 }
 
 body {
-  background: var(--color-papel);
-  color: var(--color-bosque);
+  background: var(--color-noche);
+  color: var(--color-marfil);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--color-ventana);
-  color: var(--color-bosque);
+  background: var(--color-oro);
+  color: var(--color-noche);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-terracota);
+  outline: 2px solid var(--color-oro);
   outline-offset: 3px;
 }
 
@@ -80,6 +91,57 @@ body {
   .mantel-salvia { --mantel: rgb(111 138 79 / 0.14); }
   .mantel-crema { --mantel: rgb(247 240 227 / 0.07); }
 
+  /* Fondo de chapa pintada: verde noche con textura y viñeta. */
+  .fondo-noche {
+    background-color: var(--color-noche);
+    background-image:
+      radial-gradient(ellipse at center, transparent 35%, rgb(0 0 0 / 0.55) 100%),
+      url("/filete/textura.webp");
+    background-size: 100% 100%, 520px 520px;
+  }
+  .fondo-vino {
+    background-color: var(--color-rojo-osc);
+    background-image:
+      radial-gradient(ellipse at center, transparent 30%, rgb(20 0 4 / 0.6) 100%),
+      linear-gradient(rgb(124 20 32 / 0.86), rgb(124 20 32 / 0.86)),
+      url("/filete/textura.webp");
+    background-size: 100% 100%, 100% 100%, 520px 520px;
+  }
+
+  /* Guarda fileteada como borde horizontal. */
+  .guarda {
+    height: clamp(30px, 4.4vw, 52px);
+    background: url("/filete/guarda.webp") repeat-x center / auto 100%;
+  }
+
+  /* Letras de cartel: oro con relieve y sombra en bloque. */
+  .letra-oro {
+    background: linear-gradient(180deg, #fff3c4 0%, #f6d27a 38%, #c98f2a 55%, #f2c46d 75%, #fbe6a6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 var(--color-rojo-osc)) drop-shadow(2px 3px 0 #000);
+  }
+  .letra-celeste {
+    background: linear-gradient(180deg, #ffffff 0%, #d4ebff 45%, #74b9e6 62%, #e6f4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(2px 2px 0 var(--color-azul)) drop-shadow(2px 3px 0 #000);
+  }
+
+  /* Botón de cartel: rojo con filete de oro. */
+  .boton-filete {
+    display: inline-block;
+    border-radius: 999px;
+    background: var(--color-rojo);
+    color: var(--color-marfil);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 2px var(--color-oro), 0 0 0 3px var(--color-noche), 0 0 0 4px var(--color-oro-osc), 3px 4px 0 4px #000;
+    transition: transform 0.2s, background-color 0.2s;
+  }
+  .boton-filete:hover { background: #d8303f; transform: translateY(-2px); }
+
   /* Recorte con forma de casita, eco del logo */
   .casita {
     clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%);
@@ -90,8 +152,8 @@ body {
     display: inline-block;
     padding: 0.35rem 0.8rem;
     border-radius: 999px;
-    background: var(--color-ventana);
-    color: var(--color-bosque);
+    background: var(--color-oro);
+    color: var(--color-noche);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.04em;
